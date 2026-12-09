@@ -50,7 +50,7 @@ This is a promotional image, not a product screenshot. Capture current UI screen
 | Tab actions | Activate, move to another window, duplicate, close a tab, or close a group |
 | 🎨 Window filters | Multi-select colored window icons below search; All resets the filter |
 | Recent tab count | Default 8; configurable in Settings |
-| Close old tabs | Preview and close tabs older than a selected visit-time threshold; default 3d |
+| Close old tabs | Preview and close tabs older than a selected visit-time threshold; default 5d |
 | ⚙️ Settings | Compact labels with small hover hints; Save applies, Cancel / Esc / outside click discards |
 | 🌐 Language | English by default; Simplified Chinese also available |
 | 🌗 Theme | Light / Dark / Custom background color, from the toolbar or Settings |
@@ -161,7 +161,7 @@ New tabs inherit the opener's native group, or the same window's recent active t
 
 ## Close old tabs
 
-Click the clock / close icon in the toolbar to open the retention slider. Choose 1h, 2h, 6h, 12h, 1d, 2d, 3d, 5d, 7d, or 15d; each opening starts at 3d. Review the count, then confirm to close tabs last visited before the selected cutoff.
+Click the clock / close icon in the toolbar to open the retention slider. Choose 1h, 2h, 6h, 12h, 1d, 2d, 3d, 5d, 7d, or 15d; each opening starts at 5d. Review the count, then confirm to close tabs last visited before the selected cutoff.
 
 Cleanup applies to the selected windows, independently of search keywords. It retains pinned tabs, protected URLs, extension pages, and tabs with unknown visit times. Visits and protection are checked again before closing only tabs included in the preview. Recent tab count only changes the shortcut list; it never closes tabs.
 
@@ -220,7 +220,7 @@ Generate a release ZIP with `npm run release`; output: `release/dist.zip`.
 
 After editing source, run `npm run build`, reload the extension in Chrome, and close / reopen existing side panels or tab-manager pages. Reloading an old extracted ZIP does not load this repository's new `dist/` code.
 
-普通构建不会更新 `release/dist.zip`，准备发布时请运行 `npm run release` 重新生成。目前已准备 **0.1.18**：新增自定义背景色和无需保存的实时预览，并清理项目文档与发布材料中的外部代码托管平台字样和链接；包含此前固定窗口筛选与数量文字的改动，详见[发布说明](release/17-v0.1.18.md)。发布说明和商店描述默认使用简体中文。截图已恢复为无装饰卡片效果的原图，公开上传前仍需检查隐私信息。发布材料已准备不代表已提交审核或上架。
+普通构建不会更新 `release/dist.zip`，准备发布时请运行 `npm run release` 重新生成。目前已准备 **0.1.19**：“关闭旧标签页”每次打开时默认保留最近 5 天访问的标签，详见[发布说明](release/18-v0.1.19.md)。包含此前自定义主题实时预览、固定窗口筛选与数量文字等改动。发布说明和商店描述默认使用简体中文。截图已恢复为无装饰卡片效果的原图，公开上传前仍需检查隐私信息。发布材料已准备不代表已提交审核或上架。
 
 ## Development
 

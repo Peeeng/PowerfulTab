@@ -7,7 +7,7 @@ export const RETENTION_PERIODS = [
   { label: '3d', hours: 72 }, { label: '5d', hours: 120 },
   { label: '7d', hours: 168 }, { label: '15d', hours: 360 },
 ] as const;
-export const DEFAULT_RETENTION_INDEX = 6;
+export const DEFAULT_RETENTION_INDEX = 7;
 
 function validTimestamp(value: number | undefined): number {
   return typeof value === 'number' && Number.isFinite(value) && value > 0 ? value : 0;
