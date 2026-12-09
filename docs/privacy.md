@@ -1,6 +1,6 @@
 # PowerfulTab Privacy Policy
 
-Last updated: 2026-11-02
+Last updated: 2026-12-09
 
 PowerfulTab processes information locally to help you manage open Chrome tabs. This policy describes the data used, stored, and disclosed by the extension.
 
@@ -56,9 +56,8 @@ The developer does not collect data from children under 13.
 
 ## 6. Policy updates
 
-Changes will be published on the privacy-policy page in this project's GitHub repository.
+Updates will be published on the public privacy-policy page.
 
 ## 7. Contact
 
-- GitHub Issues: https://github.com/Peeeng/PowerfulTab/issues
 - Email: Peeeng520@gmail.com

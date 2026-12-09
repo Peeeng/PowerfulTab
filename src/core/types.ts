@@ -26,7 +26,7 @@ export interface DomainGroup {
 export type SortMode = 'lastAccessed' | 'domain';
 export type SortScope = 'perWindow' | 'merged';
 export type GroupMode = 'domain' | 'path';
-export type Theme = 'light' | 'dark';
+export type Theme = 'light' | 'dark' | 'custom';
 export type Language = 'en' | 'zh-CN';
 
 export interface Settings {
@@ -34,6 +34,8 @@ export interface Settings {
   groupMode: GroupMode;
   sortScope: SortScope;
   theme: Theme;
+  /** 自定义主题背景色，使用六位十六进制颜色。 */
+  customThemeColor: string;
   /** Path 模式下仅按域名分组的 hostname，不改变去重规则。 */
   pathDomainWhitelist: string[];
   /** 域名模式下改按一级 Path 分组的 hostname，不改变去重规则。 */
@@ -48,6 +50,8 @@ export interface Settings {
   /** 最后一次输入后自动清空搜索的秒数；0 表示关闭。 */
   searchClearTimeoutSeconds: number;
 }
+
+export type ThemePreview = Pick<Settings, 'theme' | 'customThemeColor'>;
 
 export interface Whitelist {
   /** 用户手动锁定不参与整理的 url 列表 */

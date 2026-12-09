@@ -1,5 +1,6 @@
 import { cloneElement, useEffect, useId, useRef, useState, type ReactElement } from 'react';
-import type { Settings } from '../core/types';
+import type { Settings, Theme, ThemePreview } from '../core/types';
+import { isThemeColor, normalizeThemeColor } from '../core/theme';
 import { createTranslator } from '../core/i18n';
 import { normalizeMaxGroupCount, normalizeMinGroupTabs, normalizeRecentTabCount, normalizeSearchClearTimeout, parseDomainWhitelist } from '../core/storage';
 import './settings-dialog.css';
@@ -8,6 +9,7 @@ interface Props {
   settings: Settings;
   onSave: (settings: Settings) => Promise<void>;
   onClose: () => void;
+  onPreview?: (preview: ThemePreview) => void;
 }
 
 function SettingField({ label, hint, multiline = false, children }: {
@@ -37,9 +39,12 @@ function SettingField({ label, hint, multiline = false, children }: {
   );
 }
 
-export default function SettingsDialog({ settings, onSave, onClose }: Props): JSX.Element {
+export default function SettingsDialog({ settings, onSave, onClose, onPreview }: Props): JSX.Element {
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const [draft, setDraft] = useState(settings);
+  const [draft, setDraft] = useState({ ...settings, customThemeColor: normalizeThemeColor(settings.customThemeColor) });
+  const colorId = useId();
+  const themeNoteId = useId();
+  const [colorInput, setColorInput] = useState(normalizeThemeColor(settings.customThemeColor));
   const t = createTranslator(draft.language);
   const [whitelist, setWhitelist] = useState(settings.pathDomainWhitelist.join('\n'));
   const [domainWhitelist, setDomainWhitelist] = useState(settings.domainPathWhitelist.join('\n'));
@@ -51,6 +56,16 @@ export default function SettingsDialog({ settings, onSave, onClose }: Props): JS
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState(false);
 
+  const previewTheme = (theme: Theme, color = draft.customThemeColor): void => {
+    const customThemeColor = normalizeThemeColor(color);
+    setDraft((previous) => ({ ...previous, theme, customThemeColor }));
+    onPreview?.({ theme, customThemeColor });
+  };
+  const previewColor = (color: string): void => {
+    setColorInput(color);
+    if (isThemeColor(color)) previewTheme('custom', color);
+  };
+
   useEffect(() => {
     const dialog = dialogRef.current;
     dialog?.showModal();
@@ -58,7 +73,8 @@ export default function SettingsDialog({ settings, onSave, onClose }: Props): JS
   }, []);
 
   return (
-    <dialog ref={dialogRef} className="powerful-settings" lang={draft.language} aria-labelledby="settings-title" onCancel={onClose}
+    <dialog ref={dialogRef} className="powerful-settings" lang={draft.language} aria-labelledby="settings-title"
+      onCancel={(e) => { if (saving) e.preventDefault(); else onClose(); }}
       onClick={(e) => {
         if (e.target !== e.currentTarget || saving) return;
         const bounds = e.currentTarget.getBoundingClientRect();
@@ -122,10 +138,24 @@ export default function SettingsDialog({ settings, onSave, onClose }: Props): JS
           <input type="number" min="0" step="1" required value={searchTimeout} onChange={(e) => setSearchTimeout(e.target.value)} />
         </SettingField>
         <SettingField label={t('theme')}>
-          <select value={draft.theme} onChange={(e) => setDraft({ ...draft, theme: e.target.value as Settings['theme'] })}>
+          <select value={draft.theme} onChange={(e) => previewTheme(e.target.value as Theme)}>
             <option value="light">{t('light')}</option><option value="dark">{t('dark')}</option>
+            <option value="custom">{t('customTheme')}</option>
           </select>
         </SettingField>
+        {draft.theme === 'custom' && <>
+          <div className="powerful-settings__field powerful-settings__row">
+            <label htmlFor={colorId}>{t('backgroundColor')}</label>
+            <div className="powerful-settings__color-controls">
+              <input id={colorId} type="color" value={draft.customThemeColor} aria-describedby={themeNoteId}
+                onInput={(e) => previewColor(e.currentTarget.value)} onChange={(e) => previewColor(e.target.value)} />
+              <input type="text" value={colorInput} aria-label={t('colorHex')} aria-describedby={themeNoteId}
+                required pattern="#[0-9a-fA-F]{6}" maxLength={7} placeholder="#292a2d" autoComplete="off" spellCheck={false}
+                aria-invalid={!isThemeColor(colorInput)} onChange={(e) => previewColor(e.target.value)} />
+            </div>
+          </div>
+          <p id={themeNoteId}>{t('themePreviewNote')}</p>
+        </>}
         {error && <p role="alert">{t('saveFailed')}</p>}
         <div className="powerful-settings__actions">
           <button type="button" disabled={saving} onClick={onClose}>{t('cancel')}</button>

@@ -17,6 +17,7 @@ html, body, #root {
    ============================================================ */
 
 .powerful-dash {
+  color-scheme: light;
   position: relative;
   height: 100vh;
   min-height: 0;
@@ -58,6 +59,7 @@ html, body, #root {
 }
 
 .powerful-dash.powerful-dark {
+  color-scheme: dark;
   --bg: #0b0b0c;
   --surface: #131315;
   --surface-2: #18181b;
@@ -364,7 +366,7 @@ html, body, #root {
   overflow-x: hidden;
   overscroll-behavior: contain;
   overflow-anchor: none;
-  padding: 8px 0 80px;
+  padding: 0 0 80px;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
 }
@@ -376,9 +378,14 @@ html, body, #root {
 }
 
 .powerful-list__summary {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  flex-shrink: 0;
+  background: var(--bg);
   font-size: 11px;
   color: var(--muted);
-  padding: 0 14px 8px;
+  padding: 8px 14px;
   font-variant-numeric: tabular-nums;
   display: flex;
   flex-wrap: wrap;

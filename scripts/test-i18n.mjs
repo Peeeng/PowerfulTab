@@ -45,6 +45,7 @@ const load = loader();
 const { en, zhCN, normalizeLanguage, createTranslator } = load('src/core/i18n.ts');
 const defaultSettings = {
   language: 'en', groupMode: 'domain', theme: 'light', sortScope: 'perWindow',
+  customThemeColor: '#292a2d',
   pathDomainWhitelist: ['path.example.com'], domainPathWhitelist: ['domain.example.com'],
   minGroupTabs: 3, maxGroupCount: 15, groupTabSort: 'accessed', searchHistoryCount: 1, searchClearTimeoutSeconds: 60,
 };
@@ -82,6 +83,59 @@ test('language defaults, normalization, and persistence preserve existing prefer
   assert.equal((await storage.getSettings()).language, 'en');
 });
 
+test('custom theme persists while saved light/dark themes and unrelated preferences are preserved', async () => {
+  const stored = {};
+  const storage = loader({ './storage-migration': { migrateStorage: async () => {} } }, {
+    chrome: { storage: { local: {
+      get: async (key) => ({ [key]: stored[key] }),
+      set: async (value) => Object.assign(stored, value),
+    } } },
+  })('src/core/storage.ts');
+  assert.equal((await storage.getSettings()).theme, 'light');
+  assert.equal((await storage.getSettings()).customThemeColor, '#292a2d');
+  stored['powerfultab.settings'] = { ...defaultSettings, theme: 'dark' };
+  assert.equal((await storage.getSettings()).theme, 'dark');
+  await storage.setSettings({ theme: 'custom', customThemeColor: '#AABBCC' });
+  assert.equal((await storage.getSettings()).theme, 'custom');
+  assert.equal((await storage.getSettings()).customThemeColor, '#aabbcc');
+  assert.equal(stored['powerfultab.settings'].language, 'en');
+  assert.equal(stored['powerfultab.settings'].domainPathWhitelist[0], 'domain.example.com');
+  await storage.setSettings({ theme: 'light' });
+  assert.equal((await storage.getSettings()).theme, 'light');
+  for (const invalid of ['browser', 'system', '', null, 123]) {
+    stored['powerfultab.settings'].theme = invalid;
+    assert.equal((await storage.getSettings()).theme, 'light');
+    await storage.setSettings({ theme: invalid });
+    assert.equal(stored['powerfultab.settings'].theme, 'light');
+  }
+});
+
+test('custom colors remain readable across light, dark, and saturated backgrounds', () => {
+  const { getThemeAppearance, isThemeColor, normalizeThemeColor, themeContrast } = load('src/core/theme.ts');
+  assert.equal(themeContrast('#000000', '#ffffff'), 21);
+  assert.equal(normalizeThemeColor('#AABBCC'), '#aabbcc');
+  for (const value of ['red', '#fff', '#zzzzzz', 'url(example.com)', null, 123]) {
+    assert.equal(isThemeColor(value), false);
+    assert.equal(normalizeThemeColor(value), '#292a2d');
+  }
+  for (const r of [0, 64, 128, 192, 255]) {
+    for (const g of [0, 64, 128, 192, 255]) {
+      for (const b of [0, 64, 128, 192, 255]) {
+        const color = '#' + [r, g, b].map((channel) => channel.toString(16).padStart(2, '0')).join('');
+        const { style } = getThemeAppearance('custom', color);
+        assert.equal(style['--custom-bg'], color);
+        for (const bg of ['--custom-bg', '--custom-surface', '--custom-surface-2']) {
+          for (const fg of ['--custom-fg', '--custom-muted']) {
+            assert.ok(themeContrast(style[bg], style[fg]) >= 4.5, `${color}: ${bg}/${fg}`);
+          }
+        }
+      }
+    }
+  }
+  assert.equal(getThemeAppearance('light', '#000000').className, 'powerful-light');
+  assert.equal(getThemeAppearance('dark', '#ffffff').className, 'powerful-dark');
+});
+
 test('settings, controls, hints, search, and empty states render in both languages', () => {
   const SettingsDialog = load('src/components/SettingsDialog.tsx').default;
   const TabSearch = load('src/dashboard/components/TabSearch.tsx').default;
@@ -96,6 +150,7 @@ test('settings, controls, hints, search, and empty states render in both languag
         settings: { ...defaultSettings, language, groupMode }, onSave: async () => {}, onClose() {},
       }));
       assert.ok(html.includes(t('settings')) && html.includes(t('save')));
+      assert.ok(html.includes(`<option value="custom">${t('customTheme')}</option>`));
       assert.ok(html.includes(`>${t(groupMode === 'path' ? 'pathWhitelist' : 'domainWhitelist')}</label>`));
       assert.ok(!html.includes(`>${t(groupMode === 'path' ? 'domainWhitelist' : 'pathWhitelist')}</label>`));
       assert.equal((html.match(/class="powerful-settings__help-icon"/g) ?? []).length, 7);
@@ -138,10 +193,10 @@ function find(node, predicate) {
   }
 }
 
-test('settings language preview is a draft; Save applies and Cancel never saves', async () => {
+test('settings language and theme changes are drafts; Save applies and Cancel never saves', async () => {
   let slots = [], index = 0, saved, closes = 0;
   const mockReact = {
-    ...React, useEffect() {}, useRef: () => ({ current: null }),
+    ...React, useEffect() {}, useRef: () => ({ current: null }), useId: () => 'theme-note',
     useState(initial) {
       const i = index++;
       if (!(i in slots)) slots[i] = initial;
@@ -153,15 +208,123 @@ test('settings language preview is a draft; Save applies and Cancel never saves'
   let tree = render();
   find(tree, (n) => n.type === 'select' && n.props.value === 'en').props.onChange({ target: { value: 'zh-CN' } });
   tree = render();
+  find(tree, (n) => n.type === 'select' && n.props.value === 'light').props.onChange({ target: { value: 'custom' } });
+  tree = render();
   assert.ok(find(tree, (n) => n.props?.label === '语言'));
   find(tree, (n) => n.type === 'button' && n.props.type === 'button').props.onClick();
   assert.equal(saved, undefined); assert.equal(closes, 1); assert.equal(defaultSettings.language, 'en');
+  assert.equal(defaultSettings.theme, 'light');
   slots = []; tree = render();
   find(tree, (n) => n.type === 'select' && n.props.value === 'en').props.onChange({ target: { value: 'zh-CN' } });
+  tree = render();
+  find(tree, (n) => n.type === 'select' && n.props.value === 'light').props.onChange({ target: { value: 'custom' } });
   tree = render(); find(tree, (n) => n.type === 'form').props.onSubmit({ preventDefault() {} });
   await Promise.resolve();
   assert.equal(saved.language, 'zh-CN'); assert.equal(saved.searchHistoryCount, 1);
+  assert.equal(saved.theme, 'custom');
   assert.equal(saved.domainPathWhitelist[0], 'domain.example.com');
+});
+
+test('color input previews immediately without saving, ignores incomplete hex values, and saves the chosen color', async () => {
+  let slots = [], index = 0, preview, saved, closed = 0;
+  const mockReact = {
+    ...React, useEffect() {}, useRef: () => ({ current: null }), useId: () => 'color-input',
+    useState(initial) {
+      const i = index++;
+      if (!(i in slots)) slots[i] = initial;
+      return [slots[i], (value) => { slots[i] = typeof value === 'function' ? value(slots[i]) : value; }];
+    },
+  };
+  const Dialog = loader({ react: mockReact })('src/components/SettingsDialog.tsx').default;
+  const render = () => {
+    index = 0;
+    return Dialog({ settings: defaultSettings, onPreview(value) { preview = value; },
+      onSave: async (value) => { saved = value; }, onClose() { closed++; } });
+  };
+  let tree = render();
+  find(tree, (node) => node.type === 'select' && node.props.value === 'light').props.onChange({ target: { value: 'custom' } });
+  tree = render();
+  find(tree, (node) => node.type === 'input' && node.props.type === 'color').props.onInput({ currentTarget: { value: '#fbf1dd' } });
+  tree = render();
+  assert.equal(preview.theme, 'custom'); assert.equal(preview.customThemeColor, '#fbf1dd');
+  assert.equal(saved, undefined);
+  assert.equal(defaultSettings.theme, 'light');
+  assert.equal(defaultSettings.customThemeColor, '#292a2d');
+  find(tree, (node) => node.type === 'input' && node.props.type === 'text').props.onChange({ target: { value: '#ff' } });
+  tree = render();
+  assert.equal(preview.customThemeColor, '#fbf1dd');
+  assert.equal(find(tree, (node) => node.type === 'input' && node.props.type === 'text').props['aria-invalid'], true);
+  find(tree, (node) => node.type === 'dialog').props.onCancel({ preventDefault() {} });
+  assert.equal(closed, 1); assert.equal(saved, undefined);
+  slots = []; tree = render();
+  find(tree, (node) => node.type === 'select' && node.props.value === 'light').props.onChange({ target: { value: 'custom' } });
+  tree = render();
+  find(tree, (node) => node.type === 'input' && node.props.type === 'text').props.onChange({ target: { value: '#123ABC' } });
+  tree = render();
+  assert.equal(preview.customThemeColor, '#123abc');
+  find(tree, (node) => node.type === 'form').props.onSubmit({ preventDefault() {} });
+  await Promise.resolve();
+  assert.equal(saved.theme, 'custom'); assert.equal(saved.customThemeColor, '#123abc');
+});
+
+test('dashboard and popup keep theme previews local, restore on close, and retain saved colors', async () => {
+  for (const file of ['src/dashboard/Dashboard.tsx', 'src/popup/Popup.tsx']) {
+    let slots = [{ ...defaultSettings }], index = 0;
+    let stored = { ...defaultSettings }, writes = 0;
+    const mockReact = {
+      ...React, useEffect() {}, useLayoutEffect() {}, useMemo: (fn) => fn(), useRef: () => ({ current: null }),
+      useState(initial) {
+        const i = index++;
+        if (!(i in slots)) slots[i] = typeof initial === 'function' ? initial() : initial;
+        return [slots[i], (value) => { slots[i] = typeof value === 'function' ? value(slots[i]) : value; }];
+      },
+    };
+    const View = loader({ react: mockReact, '../core/storage': {
+      async setSettings(patch) { writes++; stored = { ...stored, ...patch }; return stored; },
+    } })(file).default;
+    const render = () => { index = 0; return View(); };
+    const root = (tree) => find(tree, (node) => node.type === 'div' && /powerful-(dash|popup)/.test(node.props.className));
+    const dialog = (tree) => find(tree, (node) => typeof node.props?.onPreview === 'function');
+    const open = (tree) => {
+      if (file.includes('Dashboard')) find(tree, (node) => typeof node.props?.onSettings === 'function').props.onSettings();
+      else find(tree, (node) => node.type === 'button' && node.props.title === 'Settings').props.onClick();
+      return dialog(render());
+    };
+    let tree = render();
+    let settings = open(tree);
+    settings.props.onPreview({ theme: 'custom', customThemeColor: '#fbf1dd' });
+    tree = render();
+    assert.ok(root(tree).props.className.includes('powerful-custom'));
+    assert.equal(root(tree).props.style['--custom-bg'], '#fbf1dd');
+    assert.equal(writes, 0); assert.equal(stored.theme, 'light');
+    settings.props.onClose(); tree = render();
+    assert.ok(!root(tree).props.className.includes('powerful-custom')); assert.equal(writes, 0);
+    settings = open(tree);
+    settings.props.onPreview({ theme: 'custom', customThemeColor: '#234567' });
+    await settings.props.onSave({ ...stored, theme: 'custom', customThemeColor: '#234567' });
+    settings.props.onClose(); tree = render();
+    assert.equal(root(tree).props.style['--custom-bg'], '#234567');
+    assert.equal(stored.customThemeColor, '#234567'); assert.equal(writes, 1);
+  }
+});
+
+test('toolbar cycles all themes and describes the next choice in both languages', () => {
+  let language;
+  const Toolbar = loader({ react: { ...React, useEffect() {}, useRef: () => ({ current: null }) },
+    '../../components/I18nProvider': { useI18n: () => createTranslator(language) },
+  })('src/dashboard/components/Toolbar.tsx').default;
+  for (language of ['en', 'zh-CN']) {
+    const t = createTranslator(language);
+    for (const [theme, target, key] of [['light', 'dark', 'switchDark'], ['dark', 'custom', 'switchCustom'], ['custom', 'light', 'switchLight']]) {
+      let chosen;
+      const tree = Toolbar({ theme, busy: false, hint: '', onTheme(value) { chosen = value; } });
+      const button = find(tree, (node) => node.type === 'button' && node.props.title === t(key));
+      assert.ok(button);
+      assert.equal(button.props['aria-label'], t(key));
+      button.props.onClick();
+      assert.equal(chosen, target);
+    }
+  }
 });
 
 test('translated tab lists keep original user titles, URLs, and group labels', () => {
@@ -457,13 +620,14 @@ test('changing language preserves the current query and auto-clear deadline', ()
   slots.forEach((slot) => slot.cleanup?.());
 });
 
-test('metadata and English listing respect character limits and have no extra permissions', () => {
+test('metadata and store listing respect character limits and have no extra permissions', () => {
   const src = readFileSync(resolve(root, 'manifest.config.ts'), 'utf8');
   const description = src.match(/description:\s*\n\s*'([^']+)'/)[1];
-  assert.ok(description.length <= 132 && !/\p{Script=Han}/u.test(description));
+  assert.ok(description.length <= 132 && /\p{Script=Han}/u.test(description));
   const listing = readFileSync(resolve(root, 'release/02-store-listing.md'), 'utf8');
-  const short = listing.match(/## Short description[^\n]*\n\n```text\n([^\n]+)/)[1];
+  const short = listing.match(/## 简短描述[^\n]*\n\n```text\n([^\n]+)/)[1];
   assert.ok(short.length <= 132);
+  assert.equal(description, short);
   assert.ok(src.includes("permissions: ['tabs', 'tabGroups', 'sessions', 'storage', 'favicon', 'sidePanel']"));
   for (const path of ['index.html', 'sidepanel.html', 'popup.html']) assert.ok(readFileSync(resolve(root, path), 'utf8').includes('lang="en"'));
 });

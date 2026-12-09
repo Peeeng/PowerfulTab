@@ -2,6 +2,7 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import Popup from './Popup';
 import './popup.css';
+import '../components/custom-theme.css';
 
 const root = document.getElementById('root');
 if (root) {

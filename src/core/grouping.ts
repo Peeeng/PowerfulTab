@@ -66,7 +66,7 @@ export function tabGroupKey(
  *   meego.larkoffice.com        → meego       ← 取首段
  *   bytedance.larkoffice.com    → lark        ← 首段是租户名时回退到根域，再过别名表
  *   www.notion.so               → notion      ← 跳过 www 同理
- *   github.com                  → github
+ *   example.com                 → example
  *   localhost / (local)         → 原样
  *   IP                          → 原样
  */

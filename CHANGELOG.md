@@ -1,14 +1,33 @@
-# Changelog
+# 更新日志
 
-All notable changes to **PowerfulTab** are documented here.
+这里记录 **PowerfulTab** 的重要变更，新增版本条目默认使用简体中文。
 
-The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+格式参考 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)，版本号遵循[语义化版本](https://semver.org/lang/zh-CN/)。
 
-New work is recorded under Unreleased, then moved to a numbered version when selected. "Release materials prepared" does not mean uploaded, submitted, or approved. Older dates and capabilities below are preserved from existing project records, not newly verified publication claims.
+新变更先记入 Unreleased，确定版本号后归入对应版本。“发布材料已准备”表示打包与文档准备完成，不代表已上传、提交审核或上架。历史日期和功能沿用已有项目记录。
 
-## [Unreleased] - Not published
+## [Unreleased] - 尚未发布
 
-No unreleased changes.
+暂无待发布变更。
+
+## [0.1.18] - 发布材料已准备，尚未上传商店
+
+### 新增
+
+- 新增“自定义”主题，支持颜色选择器和十六进制背景色输入。选色时无需保存即可在当前视图实时预览，文字与控件配色随背景调整；保存后各视图共用，取消、Esc 或点击外部关闭时恢复已保存主题。
+
+### 变更
+
+- 工具栏主题按钮按明亮、深色、自定义循环切换；自定义模式使用简洁按钮和统一背景。已有明亮／深色主题设置继续保留。
+- 清理项目文档、源码注释和发布材料中的外部代码托管平台字样与链接，反馈统一使用联系邮箱，隐私政策改为通用 HTTPS 部署指引。
+- 清理依赖锁文件中的可选赞助字段，保留必要依赖包名、版本和下载地址；将生成的应用缓存移出版本管理，本地缓存保留。
+
+## [0.1.17] - 发布材料已准备，尚未上传商店
+
+### 变更
+
+- 搜索框下方的窗口筛选和标签页／分组数量固定显示，滚动管理页或侧边栏列表时保持可见。
+- 发布说明、商店描述和软件包摘要默认使用简体中文，软件包摘要与商店简短描述保持一致。
 
 ## [0.1.16] - Release materials prepared
 
@@ -20,7 +39,7 @@ No unreleased changes.
 
 ### Changed
 
-- Removed the optional manifest homepage URL, so Chrome no longer uses the GitHub repository as the extension website. Chrome may fall back to the store listing for store-installed versions.
+- Removed the optional manifest homepage URL, so Chrome no longer uses the source repository as the extension website. Chrome may fall back to the store listing for store-installed versions.
 
 ## [0.1.14] - Release materials prepared
 
@@ -177,7 +196,7 @@ The existing historical record described this as the first public release submit
 - Hover-only single-tab close actions, separate from timestamps.
 - Historical blue folder / sparkle icon assets.
 - Hand-drawn cat and GSAP 3D toolbar parallax.
-- Local-processing privacy policy at the recorded [policy URL](https://peeeng.github.io/PowerfulTab/privacy).
+- Local-processing privacy policy, as recorded in the original release notes.
 
 ### Tech
 
@@ -191,6 +210,3 @@ The existing historical record described this as the first public release submit
 - Chromium-family browsers only (Chrome / Edge / Brave / Arc).
 - No iframe-content support.
 - The old Domain deduplication mode required caution with multiple-account tabs.
-
-[0.1.1]: https://github.com/Peeeng/PowerfulTab/releases/tag/v0.1.1
-[0.1.0]: https://github.com/Peeeng/PowerfulTab/releases/tag/v0.1.0

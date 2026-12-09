@@ -2,8 +2,8 @@ import { defineManifest } from '@crxjs/vite-plugin';
 export default defineManifest({
     manifest_version: 3,
     name: 'PowerfulTab',
-    version: '0.1.16',
-    description: 'Organize tabs by domain or path, remove exact URL duplicates, and search across windows. Local-only. No uploads.',
+    version: '0.1.18',
+    description: '按域名或路径整理标签页，清理重复网址，跨窗口搜索并筛选标签页。支持侧边栏管理，数据仅在本地处理，不上传。',
     action: {
         default_title: 'PowerfulTab · Open Side Panel',
     },

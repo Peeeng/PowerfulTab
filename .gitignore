@@ -36,3 +36,11 @@ release/dist.zip
 # Local AI agent / skill caches (project-scoped, do not commit)
 .agents/
 .trae/
+
+# Temporary Codex artifacts
+.codex/tmp/
+
+# Local tool source records and generated application caches
+skills-lock.json
+serein-app/.userdata/Cache/
+serein-app/.userdata/Code Cache/

@@ -35,7 +35,7 @@ Thank you for the review. We have addressed the points raised:
 The tabs permission supports local tab metadata and requested tab-management
 actions. Tab data is not uploaded to the developer.
 The privacy policy is publicly available at:
-https://peeeng.github.io/PowerfulTab/privacy
+[Verified public privacy-policy URL]
 
 [Only if true: Screenshots have been replaced with current, genuine English UI
 captures, and the new package has been resubmitted.]

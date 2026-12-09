@@ -1,20 +1,14 @@
-# 04 · Privacy policy and publishing
+# 04 · 隐私政策与部署
 
-The canonical English policy is [docs/privacy.md](../docs/privacy.md). Publish that file, not this deployment guide, and enter the public URL in the store's Privacy policy field.
+隐私政策原文位于 [docs/privacy.md](../docs/privacy.md)。请发布该文件的完整内容，并将经验证的公开地址填入商店的“隐私政策”字段。
 
-The policy covers local tab metadata, both grouping whitelists, language and theme, search retention and clear delay, timestamps, permissions, and the developer contact. Check it against the actual build before submission.
+政策涵盖本地标签页元数据、两种分组白名单、语言与主题、搜索记录和清空时间、时间戳、权限及开发者联系方式。提交前应核对政策与实际发布包一致。
 
-## GitHub Pages
+## 公开 HTTPS 部署
 
-1. Commit and push the updated `docs/` folder to the repository.
-2. In GitHub **Settings → Pages**, choose **Deploy from a branch**.
-3. Select **main** and **/docs**, save, and wait for deployment.
-4. Verify the full policy loads without login at the intended address:
+1. 将隐私政策内容部署到所选静态网站或托管服务。
+2. 确认完整政策通过 HTTPS 公开可访问，无需登录且不会返回错误页面。
+3. 在 Chrome 商店开发者后台填入经验证的隐私政策地址。
+4. 功能或数据处理方式变化时，同步更新政策并重新确认公开页面内容。
 
-```text
-https://peeeng.github.io/PowerfulTab/privacy
-```
-
-5. Add that verified URL to the Chrome Web Store dashboard.
-
-The intended URL is not proof of deployment. Do not claim it is live until verified. Contact: `Peeeng520@gmail.com`.
+项目中不预设未经验证的部署地址。实际部署完成后再记录公开 URL。联系邮箱：`Peeeng520@gmail.com`。

@@ -1,0 +1,31 @@
+:is(.powerful-dash, .powerful-popup).powerful-custom:is(.powerful-light, .powerful-dark) {
+  --bg: var(--custom-bg);
+  --surface: var(--custom-surface);
+  --surface-2: var(--custom-surface-2);
+  --fg: var(--custom-fg);
+  --muted: var(--custom-muted);
+  --hairline: color-mix(in srgb, var(--fg) 12%, transparent);
+  --hairline-strong: color-mix(in srgb, var(--fg) 22%, transparent);
+  --hover: color-mix(in srgb, var(--fg) 6%, transparent);
+  --accent: Highlight;
+  --accent-2: Highlight;
+  --accent-fg: HighlightText;
+  --accent-soft: color-mix(in srgb, Highlight 10%, transparent);
+  --border: var(--hairline-strong);
+  --btn-bg: var(--surface-2);
+  --primary: var(--surface-2);
+  --primary-fg: var(--fg);
+}
+
+.powerful-dash.powerful-custom:is(.powerful-light, .powerful-dark) .powerful-toolbar__primary {
+  color: var(--fg);
+  box-shadow: inset 0 0 0 1px var(--hairline-strong);
+}
+.powerful-dash.powerful-custom:is(.powerful-light, .powerful-dark) .powerful-toolbar__primary-bg { background: var(--surface-2); }
+.powerful-dash.powerful-custom:is(.powerful-light, .powerful-dark) .powerful-toolbar__primary-bg::after { background: none; }
+.powerful-dash.powerful-custom:is(.powerful-light, .powerful-dark) .powerful-toolbar__primary-icon { filter: none; }
+.powerful-dash.powerful-custom:is(.powerful-light, .powerful-dark) .powerful-toolbar__primary:focus-visible { outline-color: var(--accent); }
+.powerful-dash.powerful-custom:is(.powerful-light, .powerful-dark) .powerful-section__head {
+  background: var(--surface-2);
+  border-top-color: var(--hairline);
+}

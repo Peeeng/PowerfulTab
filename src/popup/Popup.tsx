@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
-import type { RuntimeMessage, RuntimeResponse, Settings } from '../core/types';
+import type { RuntimeMessage, RuntimeResponse, Settings, ThemePreview } from '../core/types';
 import { getSettings, setSettings } from '../core/storage';
 import SettingsDialog from '../components/SettingsDialog';
 import DedupeIcon from '../components/DedupeIcon';
 import SettingsIcon from '../components/SettingsIcon';
 import { I18nProvider } from '../components/I18nProvider';
+import { getThemeAppearance } from '../core/theme';
 import { createTranslator, type LocalizedMessage } from '../core/i18n';
 
 function send<T>(msg: RuntimeMessage): Promise<RuntimeResponse<T>> {
@@ -17,6 +18,9 @@ function send<T>(msg: RuntimeMessage): Promise<RuntimeResponse<T>> {
 
 export default function Popup(): JSX.Element {
   const [settings, setSettingsState] = useState<Settings | null>(null);
+  const [themePreview, setThemePreview] = useState<ThemePreview | null>(null);
+  const appearance = themePreview ?? settings;
+  const { className: themeClass, style: themeStyle } = getThemeAppearance(appearance?.theme ?? 'light', appearance?.customThemeColor);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [stats, setStats] = useState({ tabs: 0, windows: 0, domains: 0 });
   const [busy, setBusy] = useState(false);
@@ -65,7 +69,7 @@ export default function Popup(): JSX.Element {
 
   return (
     <I18nProvider language={language}>
-    <div className={`powerful-popup ${settings.theme === 'dark' ? 'powerful-dark' : 'powerful-light'}`}>
+    <div className={`powerful-popup ${themeClass}`} style={themeStyle}>
       <header className="powerful-popup__header"><h1>PowerfulTab</h1><span className="powerful-popup__sub">{t('tagline')}</span></header>
       <section className="powerful-popup__stats">
         <div><strong>{stats.tabs}</strong><span>{t('tabs')}</span></div>
@@ -77,7 +81,8 @@ export default function Popup(): JSX.Element {
         <button disabled={busy} onClick={() => void dedupe()} title={t('dedupeTitle')} aria-label={t('dedupe')} style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}><DedupeIcon /></button>
         <button disabled={busy} onClick={() => setSettingsOpen(true)} aria-label={t('settings')} title={t('settings')}><SettingsIcon /></button>
       </section>
-      {settingsOpen && <SettingsDialog settings={settings} onSave={async (next) => { setSettingsState(await setSettings(next)); }} onClose={() => setSettingsOpen(false)} />}
+      {settingsOpen && <SettingsDialog settings={settings} onSave={async (next) => { setSettingsState(await setSettings(next)); }}
+        onPreview={setThemePreview} onClose={() => { setThemePreview(null); setSettingsOpen(false); }} />}
       <button className="powerful-popup__open" onClick={() => void chrome.tabs.create({ url: chrome.runtime.getURL('index.html') })}>{t('openView')}</button>
       {hint && <div className="powerful-popup__hint">{t(hint.key, hint.params)}</div>}
     </div>

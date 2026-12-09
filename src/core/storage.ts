@@ -1,6 +1,7 @@
 import type { Settings, Whitelist, LastAccessedMap } from './types';
 import { migrateStorage } from './storage-migration';
 import { normalizeLanguage } from './i18n';
+import { DEFAULT_CUSTOM_THEME_COLOR, normalizeTheme, normalizeThemeColor } from './theme';
 
 const SETTINGS_KEY = 'powerfultab.settings';
 const WHITELIST_KEY = 'powerfultab.whitelist';
@@ -23,6 +24,7 @@ const DEFAULT_SETTINGS: Settings = {
   groupMode: 'domain',
   sortScope: 'perWindow',
   theme: 'light',
+  customThemeColor: DEFAULT_CUSTOM_THEME_COLOR,
   pathDomainWhitelist: [],
   domainPathWhitelist: [],
   maxGroupCount: 15,
@@ -94,6 +96,8 @@ export async function getSettings(): Promise<Settings> {
   const stored = res[SETTINGS_KEY] as (Partial<Settings> & { dedupeMode?: string }) | undefined;
   const settings = { ...DEFAULT_SETTINGS, ...(stored ?? {}) };
   settings.language = normalizeLanguage(settings.language);
+  settings.theme = normalizeTheme(settings.theme);
+  settings.customThemeColor = normalizeThemeColor(settings.customThemeColor);
   settings.groupMode = stored?.groupMode ?? (stored?.dedupeMode === 'path' ? 'path' : 'domain');
   settings.maxGroupCount = normalizeMaxGroupCount(settings.maxGroupCount);
   settings.minGroupTabs = normalizeMinGroupTabs(settings.minGroupTabs);
@@ -106,6 +110,8 @@ export async function getSettings(): Promise<Settings> {
 export async function setSettings(patch: Partial<Settings>): Promise<Settings> {
   const next = { ...(await getSettings()), ...patch };
   next.language = normalizeLanguage(next.language);
+  next.theme = normalizeTheme(next.theme);
+  next.customThemeColor = normalizeThemeColor(next.customThemeColor);
   next.minGroupTabs = normalizeMinGroupTabs(next.minGroupTabs);
   next.recentTabCount = normalizeRecentTabCount(next.recentTabCount);
   next.searchClearTimeoutSeconds = normalizeSearchClearTimeout(next.searchClearTimeoutSeconds);

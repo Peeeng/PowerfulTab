@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import DedupeIcon from '../../components/DedupeIcon';
 import SettingsIcon from '../../components/SettingsIcon';
 import type { Theme } from '../../core/types';
+import { nextTheme } from '../../core/theme';
 import { useI18n } from '../../components/I18nProvider';
 
 interface Props {
@@ -64,6 +65,8 @@ export default function Toolbar(props: Props): JSX.Element {
     onOrganize,
     onCleanup,
   } = props;
+  const targetTheme = nextTheme(theme);
+  const themeTitle = t(targetTheme === 'custom' ? 'switchCustom' : targetTheme === 'dark' ? 'switchDark' : 'switchLight');
 
   // 3D parallax hover：外层胶囊做 perspective rotateX/Y；内层内容做反向平移产生视差
   const zoneRef = useRef<HTMLDivElement>(null);
@@ -188,11 +191,11 @@ export default function Toolbar(props: Props): JSX.Element {
         <button className="powerful-toolbar__icon-btn" onClick={onSettings} disabled={busy} aria-label={t('settings')} title={t('settings')}><SettingsIcon /></button>
         <button
           className="powerful-toolbar__icon-btn"
-          onClick={() => onTheme(theme === 'dark' ? 'light' : 'dark')}
-          title={t(theme === 'dark' ? 'switchLight' : 'switchDark')}
-          aria-label={t('switchTheme')}
+          onClick={() => onTheme(targetTheme)}
+          title={themeTitle}
+          aria-label={themeTitle}
         >
-          {theme === 'dark' ? (
+          {targetTheme === 'light' ? (
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden>
               <circle cx="12" cy="12" r="4" fill="currentColor" />
               <path
@@ -202,12 +205,19 @@ export default function Toolbar(props: Props): JSX.Element {
                 strokeLinecap="round"
               />
             </svg>
-          ) : (
+          ) : targetTheme === 'dark' ? (
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden>
               <path
                 d="M20 14.5A8 8 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"
                 fill="currentColor"
               />
+            </svg>
+          ) : (
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
+              <path d="M12 3a9 9 0 1 0 0 18h1.5a2.5 2.5 0 0 0 1.8-4.2 1.6 1.6 0 0 1 1.2-2.8H19a2 2 0 0 0 2-2c0-5-4-9-9-9Z" />
+              <circle cx="7" cy="10" r="1" fill="currentColor" />
+              <circle cx="11" cy="7" r="1" fill="currentColor" />
+              <circle cx="16" cy="9" r="1" fill="currentColor" />
             </svg>
           )}
         </button>

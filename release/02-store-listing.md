@@ -1,81 +1,81 @@
-# 02 · Chrome Web Store listing
+# 02 · Chrome 商店描述
 
-Use English as the store listing's primary language. The in-extension language setting is independent of Chrome's store-language configuration.
+默认使用简体中文作为商店描述的主语言。扩展内的语言设置与商店语言配置独立管理。
 
-## Name (45 characters maximum)
-
-```text
-PowerfulTab — Tab Organizer
-```
-
-## Short description (132 characters maximum)
+## 名称（最多 45 个字符）
 
 ```text
-Organize tabs by domain or path, remove exact URL duplicates, and search across windows. Local-only. No uploads.
+PowerfulTab — 标签页管理工具
 ```
 
-## Detailed description
+## 简短描述（最多 132 个字符）
 
 ```text
-PowerfulTab — Bring order to your browser tabs
-
-Manage crowded Chrome windows with native tab groups, precise deduplication, and fast local search.
-
-FEATURES
-
-• Organize: group tabs by domain or first-level path, independently in each window. Organizing never closes tabs.
-• Domain whitelist: in Domain mode, listed hostnames use first-level path grouping.
-• Path whitelist: in Path mode, listed hostnames use domain grouping. Both lists are saved independently and match exact hostnames.
-• Group limits: default minimum 3 tabs and maximum 15 groups, including other. Small or excess groups go to other.
-• Exact deduplication: a separate button closes only identical full URLs, including path, parameters, and hash. The most recently visited duplicate survives.
-• Search: match titles, URLs, and Chinese-title pinyin initials. Separate keywords with spaces; every keyword must match.
-• Search history: keep the latest 1 search by default, choose another count, or set 0 to disable.
-• Search clear delay: default 60 seconds after the last input. Typing or choosing history restarts the timer; 0 disables automatic clearing. IME composition pauses clearing. Saved history is preserved.
-• Tab order: creation time (oldest first) or last visit (newest first), with a 3-second reorder debounce.
-• Window filters: multi-select colored window icons below search. Window IDs and tab counts appear on hover. Window colors use unused palette entries before repeating; active-tab highlights share those colors.
-• Tab actions: activate, duplicate, close, or move a tab to another compatible window.
-• New-tab inheritance: new tabs join the source tab's native group when possible.
-• Recent: a shortcut list of recent tabs, eight by default and adjustable in Settings. Visit updates use a 500ms debounce; search, window filters, and active highlights stay immediate.
-• Close old tabs: preview and confirm closing tabs older than a selected visit threshold. A slider offers 1h, 2h, 6h, 12h, 1d, 2d, 3d, 5d, 7d, and 15d, with 3d selected initially. Cleanup applies to selected windows independently of search, retains pinned/protected/extension/unknown-visit tabs, and rechecks visit times before closing.
-• Undo: manual tab / group closing and time-based cleanup offer a 5-second Undo when Chrome supplies restorable tab or window sessions. Large batches may only be partly recoverable within Chrome’s session-history limit. Deduplication does not show this prompt.
-• Pinned-tab protection: pinned tabs are excluded from organizing and deduplication.
-• Side panel: manage tabs alongside the current page, with light and dark themes.
-• Language: English by default, with Simplified Chinese available in Settings. Tab titles and group names remain unchanged.
-• Compact settings: small question-mark hints beside labels; only the current grouping mode's whitelist is displayed.
-
-PRIVACY
-
-Processing takes place locally. PowerfulTab does not upload tab data, sell data, or include analytics, advertising, or remote translation services.
-Settings, language, search history, and tab timestamps are stored in chrome.storage.local. Active-tab ID history used for group inheritance stays in chrome.storage.session.
-Pinyin dictionaries and both interface languages are bundled with the extension.
-
-GET STARTED
-
-1. Click the PowerfulTab extension icon.
-2. The side panel opens.
-3. Click Organize to create native Chrome tab groups.
-4. Open Settings to choose your language and grouping preferences.
-
-FEEDBACK
-
-GitHub: https://github.com/Peeeng/PowerfulTab
-Email: Peeeng520@gmail.com
-
-See CHANGELOG.md in the repository for version history.
+按域名或路径整理标签页，清理重复网址，跨窗口搜索并筛选标签页。支持侧边栏管理，数据仅在本地处理，不上传。
 ```
 
-## Single purpose
+## 详细描述
 
 ```text
-PowerfulTab manages open browser tabs: group by domain or path, search titles and URLs, remove exact URL duplicates, and move, duplicate, close, or sort tabs. Organize never closes tabs. All processing is local; tab data is not uploaded.
+PowerfulTab — 让浏览器标签页井然有序
+
+通过 Chrome 原生分组、精确去重和快速本地搜索，轻松管理多个窗口中的标签页。
+
+主要功能
+
+• 分组整理：按域名或一级路径，在各窗口内独立创建原生标签组。整理分组不会关闭标签页。
+• 域名白名单：在域名模式下，名单内的域名改用一级路径分组。
+• 路径白名单：在路径模式下，名单内的域名改用域名分组。两份名单独立保存，按完整主机名匹配。
+• 分组数量：默认至少 3 个标签页成组、最多 15 个分组（含其他）。数量不足或超出上限的分组归入其他。
+• 精确去重：通过独立按钮关闭完整网址相同的重复标签页，匹配范围包括路径、参数和片段标识；保留最近访问的一项。
+• 搜索：支持标题、网址和中文标题拼音首字母。多个关键词用空格分隔，每个关键词都必须匹配。
+• 搜索历史：默认保留最近 1 条搜索，可调整数量或设为 0 关闭历史记录。
+• 自动清空搜索：默认在最后一次输入后 60 秒清空。输入或选择历史记录会重新计时，设为 0 可关闭；输入法组合输入期间暂停清空，历史记录保留。
+• 标签页排序：按创建时间从早到晚，或按最近访问时间从新到旧排序，重排使用 3 秒防抖。
+• 窗口筛选：搜索框下方的彩色窗口图标支持多选，悬停可查看窗口 ID 和标签页数量。窗口筛选和标签页／分组数量在滚动时保持可见；绿点标记扩展所在窗口。新窗口优先使用未占用的颜色，活动标签页使用相同配色。
+• 标签页操作：激活、复制、关闭标签页，或将其移动到其他兼容窗口。
+• 新标签页继承：条件允许时，新标签页自动加入来源标签页所在的原生分组。
+• 最近访问：快捷查看最近访问的标签页，默认显示 8 个，可在设置中调整。访问更新使用 500 毫秒防抖，搜索、窗口筛选和活动状态立即更新。
+• 关闭旧标签页：按访问时间阈值预览并确认清理。滑块提供 1、2、6、12 小时，以及 1、2、3、5、7、15 天，默认 3 天。清理范围由所选窗口决定，与搜索条件独立；保留固定、受保护、扩展自身和访问时间未知的标签页，关闭前再次核对访问时间。
+• 撤销：Chrome 提供可恢复的标签页或窗口会话时，手动关闭及按时间清理提供 5 秒撤销提示。批量关闭可能受 Chrome 会话历史上限影响而只能部分恢复；去重不显示此提示。
+• 固定标签页保护：固定标签页不参与分组整理和去重。
+• 侧边栏：在当前网页旁管理标签页。
+• 主题：支持明亮、深色和自定义背景颜色。颜色选择器与六位十六进制输入提供无需保存的实时预览，文字与控件配色随背景调整；保存后各视图共用，取消、Esc 或点击外部关闭时恢复已保存主题。
+• 界面语言：默认英文，可在设置中切换简体中文。标签页标题和分组名称保持原文。
+• 紧凑设置：设置标签旁提供小问号提示，只显示当前分组模式对应的白名单。
+
+隐私说明
+
+数据在本地处理。PowerfulTab 不上传标签页数据，不出售数据，不包含统计分析、广告或远程翻译服务。
+设置、语言、搜索历史和标签页时间戳保存在 chrome.storage.local；用于分组继承的活动标签页 ID 历史保存在 chrome.storage.session。
+拼音字典和两种界面语言均随扩展打包。
+
+开始使用
+
+1. 点击 PowerfulTab 扩展图标。
+2. 打开侧边栏。
+3. 点击整理按钮，创建 Chrome 原生标签组。
+4. 在设置中选择界面语言和分组偏好。
+
+反馈
+
+邮箱：Peeeng520@gmail.com
+
+版本历史见仓库中的 CHANGELOG.md。
 ```
 
-## Category
+## 单一用途
 
-Productivity
+```text
+PowerfulTab 用于管理浏览器中已打开的标签页：按域名或路径分组、搜索标题和网址、清理完整网址相同的重复项，以及移动、复制、关闭和排序标签页。分组整理不会关闭标签页。数据仅在本地处理，不上传标签页数据。
+```
 
-## Keywords
+## 分类
 
-Tab manager · Tab organizer · Deduplicate · Side panel · Search
+生产力工具（Productivity）
 
-This listing matches the prepared **0.1.16** package. Save it as the English primary listing when uploading that package; do not advertise these features against an older build.
+## 关键词
+
+标签页管理 · 标签页整理 · 去重 · 侧边栏 · 搜索
+
+此描述对应已准备的 **0.1.18** 发布包。上传该包时，将其保存为简体中文主语言描述；描述内容应与实际上传版本一致。

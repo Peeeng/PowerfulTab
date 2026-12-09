@@ -25,6 +25,31 @@
   font-weight: 400;
 }
 .powerful-settings input[type='number'] { width: 60px; }
+.powerful-settings__color-controls { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.powerful-settings__color-controls input[type='color'] {
+  box-sizing: border-box;
+  width: 36px;
+  height: 32px;
+  padding: 2px;
+  border: 1px solid var(--hairline-strong, var(--border));
+  border-radius: 6px;
+  background: var(--surface-2, var(--btn-bg));
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.powerful-settings__color-controls input[type='text'] {
+  box-sizing: border-box;
+  width: 90px;
+  min-width: 0;
+  padding: 6px 8px;
+  border: 1px solid var(--hairline-strong, var(--border));
+  border-radius: 6px;
+  background: var(--surface-2, var(--btn-bg));
+  color: var(--fg);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+}
+.powerful-settings__color-controls input[aria-invalid='true'] { border-color: var(--danger, #dc2626); }
 .powerful-settings p { color: var(--muted); font-size: 12px; margin: 6px 0 14px; }
 .powerful-settings__actions { display: flex; justify-content: flex-end; gap: 8px; }
 .powerful-settings button { padding: 6px 12px; border: 1px solid var(--hairline-strong, var(--border)); border-radius: 6px; background: var(--surface-2, var(--btn-bg)); color: var(--fg); font: inherit; cursor: pointer; }

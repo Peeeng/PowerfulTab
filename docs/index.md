@@ -5,4 +5,4 @@ Organize Chrome tabs by domain or first-level path, remove exact URL duplicates,
 The interface defaults to English; Simplified Chinese is available in Settings.
 
 - [Privacy Policy](privacy)
-- [GitHub repository](https://github.com/Peeeng/PowerfulTab)
+- [Contact support](mailto:Peeeng520@gmail.com)

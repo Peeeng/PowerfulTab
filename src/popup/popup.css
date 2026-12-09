@@ -8,6 +8,7 @@ body {
 }
 
 .powerful-popup {
+  color-scheme: light;
   width: 280px;
   padding: 14px 16px 16px;
   --bg: #ffffff;
@@ -22,6 +23,7 @@ body {
 }
 
 .powerful-popup.powerful-dark {
+  color-scheme: dark;
   --bg: #0b1020;
   --fg: #e8ecf6;
   --muted: #8b94a8;

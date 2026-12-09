@@ -6,6 +6,7 @@ import type {
   Settings,
   TabInfo,
   Theme,
+  ThemePreview,
 } from '../core/types';
 import { getCreatedAtMap, getLastAccessedMap, getSettings, getWhitelist, setSettings } from '../core/storage';
 import { queryAllTabs } from '../core/tabs';
@@ -20,8 +21,10 @@ import MoveTabDialog from '../components/MoveTabDialog';
 import CleanupDialog from '../components/CleanupDialog';
 import TabSearch from './components/TabSearch';
 import { I18nProvider } from '../components/I18nProvider';
+import { getThemeAppearance } from '../core/theme';
 import { createTranslator, type LocalizedMessage } from '../core/i18n';
 import './dashboard.css';
+import '../components/custom-theme.css';
 
 function send<T>(msg: RuntimeMessage): Promise<RuntimeResponse<T>> {
   return new Promise((resolve) => {
@@ -43,6 +46,9 @@ interface UndoState {
 
 export default function Dashboard(): JSX.Element {
   const [settings, setSettingsState] = useState<Settings | null>(null);
+  const [themePreview, setThemePreview] = useState<ThemePreview | null>(null);
+  const appearance = themePreview ?? settings;
+  const { className: themeClass, style: themeStyle } = getThemeAppearance(appearance?.theme ?? 'light', appearance?.customThemeColor);
   const [tabs, setTabs] = useState<TabInfo[]>([]);
   const [lastAccessed, setLastAccessed] = useState<LastAccessedMap>({});
   const [createdAt, setCreatedAt] = useState<LastAccessedMap>({});
@@ -191,7 +197,6 @@ export default function Dashboard(): JSX.Element {
     return <div className="powerful-dash powerful-dash--loading">{t('loading')}</div>;
   }
 
-  const themeClass = settings.theme === 'dark' ? 'powerful-dark' : 'powerful-light';
   const pathDomainWhitelist = new Set(settings.pathDomainWhitelist);
   const domainPathWhitelist = new Set(settings.domainPathWhitelist);
 
@@ -326,7 +331,7 @@ export default function Dashboard(): JSX.Element {
 
   return (
     <I18nProvider language={language}>
-    <div className={`powerful-dash ${themeClass}`}>
+    <div className={`powerful-dash ${themeClass}`} style={themeStyle}>
       <Toolbar
         busy={busy}
         hint={hint ? t(hint.key, hint.params) : ''}
@@ -338,7 +343,8 @@ export default function Dashboard(): JSX.Element {
         onCleanup={() => setCleanupScope(visibleWindows ? new Set(visibleWindows) : null)}
       />
 
-      {settingsOpen && <SettingsDialog settings={settings} onSave={apply} onClose={() => setSettingsOpen(false)} />}
+      {settingsOpen && <SettingsDialog settings={settings} onSave={apply} onPreview={setThemePreview}
+        onClose={() => { setThemePreview(null); setSettingsOpen(false); }} />}
       {cleanupScope !== undefined && <CleanupDialog tabs={tabs} lastAccessed={lastAccessed}
         windowIds={cleanupScope} onConfirm={onCleanup} onClose={() => setCleanupScope(undefined)} />}
       {movingTab && <MoveTabDialog tab={movingTab} onClose={() => setMovingTab(null)} onMoved={() => {

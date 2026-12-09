@@ -53,7 +53,7 @@ This is a promotional image, not a product screenshot. Capture current UI screen
 | Close old tabs | Preview and close tabs older than a selected visit-time threshold; default 3d |
 | ⚙️ Settings | Compact labels with small hover hints; Save applies, Cancel / Esc / outside click discards |
 | 🌐 Language | English by default; Simplified Chinese also available |
-| 🌗 Theme | Light / dark, from the toolbar or Settings |
+| 🌗 Theme | Light / Dark / Custom background color, from the toolbar or Settings |
 
 ## Organizing and deduplicating
 
@@ -118,9 +118,11 @@ Open Settings using the toolbar gear. Labels are bold; input and hint text use n
 | Recent tab count | 8 | Positive integer; changes the shortcut list without closing tabs |
 | Search history | 1 | Nonnegative integer; 0 disables retention |
 | Search clear delay | 60 seconds | Restart on input; 0 disables automatic clearing |
-| Theme | Light | Light / Dark |
+| Theme | Light | Light / Dark / Custom background color |
 
 Whitelist fields are inline, 220px wide when space allows, and show two lines by default. Only Save writes settings. Cancel, Esc, or clicking outside closes without saving; outside cancellation is ignored during saving. Changing Language previews the settings labels, but other views update only after Save.
+
+Custom theme offers a color picker and a six-digit hex background color. Color changes preview immediately in the current view, with readable text and matching controls, before saving. Save applies the theme across the dashboard, side panel, and fallback popup; Cancel, Esc, or clicking outside restores the saved theme. The toolbar cycles Light → Dark → Custom. Existing saved light/dark themes remain unchanged; new installations still start with Light.
 
 Chrome does not expose historical creation times for existing tabs. New tabs are timestamped; older tabs use first-recorded order.
 
@@ -196,9 +198,9 @@ A verified public store URL is not recorded in this repository. Once published, 
 
 ### 🧑‍💻 Option 2: Load from source
 
+Run these commands from your local project folder:
+
 ```bash
-git clone https://github.com/Peeeng/PowerfulTab.git
-cd PowerfulTab
 npm install
 npm run build
 ```
@@ -218,7 +220,7 @@ Generate a release ZIP with `npm run release`; output: `release/dist.zip`.
 
 After editing source, run `npm run build`, reload the extension in Chrome, and close / reopen existing side panels or tab-manager pages. Reloading an old extracted ZIP does not load this repository's new `dist/` code.
 
-Normal builds do not update `release/dist.zip`. Regenerate it with `npm run release` when preparing a release. The current prepared version is **0.1.16**, adding a green dot to identify the window hosting the extension view in the window filters; see [release notes](release/15-v0.1.16.md). Screenshot files have been restored to plain images without decorative card effects. Prepared does not mean submitted or published to the store. Screenshot assets still require privacy review before public upload.
+普通构建不会更新 `release/dist.zip`，准备发布时请运行 `npm run release` 重新生成。目前已准备 **0.1.18**：新增自定义背景色和无需保存的实时预览，并清理项目文档与发布材料中的外部代码托管平台字样和链接；包含此前固定窗口筛选与数量文字的改动，详见[发布说明](release/17-v0.1.18.md)。发布说明和商店描述默认使用简体中文。截图已恢复为无装饰卡片效果的原图，公开上传前仍需检查隐私信息。发布材料已准备不代表已提交审核或上架。
 
 ## Development
 
@@ -270,21 +272,19 @@ Preferences (including language), whitelists, search history, and timestamps sta
 
 Language support adds no permissions, remote code, translation services, or uploads.
 
-[Privacy policy](docs/privacy.md) · [Report an issue](https://github.com/Peeeng/PowerfulTab/issues) · [MIT License](LICENSE)
+[Privacy policy](docs/privacy.md) · [Contact support](mailto:Peeeng520@gmail.com) · [MIT License](LICENSE)
 
 ### Privacy policy and store submission
 
 PowerfulTab processes URLs, titles, and history locally. No uploads does not mean no data processing: disclose browsing activity truthfully and publish an accurate policy for store submission.
 
-The policy is in [docs/privacy.md](docs/privacy.md). No separate server or domain is required:
+The policy is in [docs/privacy.md](docs/privacy.md). Publish its full content on a publicly accessible HTTPS page:
 
-1. Commit / push the current `docs/` to `Peeeng/PowerfulTab`, branch `main`.
-2. In GitHub **Settings → Pages**, choose **Deploy from a branch**.
-3. Select **main /docs**, save, and wait for deployment.
-4. Verify the full policy is publicly reachable without login at `https://peeeng.github.io/PowerfulTab/privacy`.
-5. Enter that URL in the store's Privacy policy field and complete accurate disclosures.
+1. Deploy the policy content to your chosen static website or hosting service.
+2. Verify that the full policy loads over HTTPS without login.
+3. Enter the verified URL in the store's Privacy policy field and complete accurate disclosures.
 
-This is an intended URL, not proof of deployment. Update the policy when behavior changes. Contact: `Peeeng520@gmail.com`.
+Record the public policy URL only after verifying deployment. Update the policy when behavior changes. Contact: `Peeeng520@gmail.com`.
 
 ## 🐶 Design
 
@@ -296,10 +296,10 @@ This is an intended URL, not proof of deployment. Update the policy when behavio
 
 ## 🙏 Contributing and feedback
 
-Open an [issue](https://github.com/Peeeng/PowerfulTab/issues) or a PR. Check current behavior / known boundaries and run `npm run build` before submitting.
+Send feedback or proposed changes to the contact email below. Check current behavior / known boundaries and run `npm run build` before submitting code changes.
 
 Email: Peeeng520@gmail.com.
 
 ## 📄 License
 
-MIT. Maintainer: [Peeeng](https://github.com/Peeeng). Copyright notices: [LICENSE](LICENSE).
+MIT. Maintainer: Peeeng. Copyright notices: [LICENSE](LICENSE).

@@ -30,7 +30,7 @@ These captures show the English UI: tab list, move-window dialog, settings, and 
 ## Privacy checks
 
 - [ ] No internal hostnames, private documents, messages, tokens, query secrets, personal bookmarks, or real browsing history.
-- [ ] Use public sample websites such as GitHub, Wikipedia, or documentation pages.
+- [ ] Use public sample websites such as Wikipedia or documentation pages.
 - [ ] Verify titles, URLs, account badges, and window names.
 - [ ] Screenshots must show actual implemented functionality, not fabricated mockups.
 
