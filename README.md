@@ -92,11 +92,13 @@ These lists change grouping, not deduplication or URL protection. Whitelisted pa
 
 ### Deduplicate
 
-The overlapping-page toolbar icon performs exact URL deduplication. The button is icon-only in both languages; hover for the localized explanation. The **entire URL string** must match, including:
+The overlapping-page toolbar icon opens a scope selection dialog. **Within each window** is selected by default: duplicate URLs are removed separately in each window, keeping one copy per window. **Across windows** keeps one copy across all windows. Confirm to deduplicate; Cancel, Esc, or clicking outside closes the dialog without changing tabs. This applies to the dashboard, side panel, and fallback popup. The button is icon-only in both languages; hover for the localized explanation. The **entire URL string** must match, including:
 
 - Hostname, path, and trailing slash.
 - Every query parameter, value, and parameter order.
 - Hash.
+
+Selecting a scope previews how many duplicate tabs will be closed. The confirmation button includes the count and is disabled while counting or when there are no duplicates. Confirmation rechecks current duplicates and protection, closing only tabs included in the preview.
 
 No tracking parameters are stripped. Different pages are never closed just because a domain or path matches. Pinned tabs and protected URLs are excluded. The tab with the greatest last-visited timestamp survives; ties keep the earlier input tab.
 
@@ -220,7 +222,7 @@ Generate a release ZIP with `npm run release`; output: `release/dist.zip`.
 
 After editing source, run `npm run build`, reload the extension in Chrome, and close / reopen existing side panels or tab-manager pages. Reloading an old extracted ZIP does not load this repository's new `dist/` code.
 
-普通构建不会更新 `release/dist.zip`，准备发布时请运行 `npm run release` 重新生成。目前已准备 **0.1.19**：“关闭旧标签页”每次打开时默认保留最近 5 天访问的标签，详见[发布说明](release/18-v0.1.19.md)。包含此前自定义主题实时预览、固定窗口筛选与数量文字等改动。发布说明和商店描述默认使用简体中文。截图已恢复为无装饰卡片效果的原图，公开上传前仍需检查隐私信息。发布材料已准备不代表已提交审核或上架。
+普通构建不会更新 `release/dist.zip`，准备发布时请运行 `npm run release` 重新生成。目前已准备 **0.1.20**：去重前选择范围，默认同窗口，按钮显示数量；同步全部窗口选中状态，优化小狗造型和动画，详见[发布说明](release/19-v0.1.20.md)。发布说明和商店描述默认使用简体中文。截图已恢复为无装饰卡片效果的原图，公开上传前仍需检查隐私信息。发布材料已准备不代表已提交审核或上架。
 
 ## Development
 
@@ -289,7 +291,7 @@ Record the public policy URL only after verifying deployment. Update the policy 
 ## 🐶 Design
 
 - Blue-purple browser tabs and a lightning bolt. Icon source: `src/assets/icons/icon.svg`. Render sizes with `node scripts/render-icons.mjs`; `npm run promo` creates the matching store icon and English artwork; release builds regenerate icons.
-- A cheerful floppy-eared puppy with bright eyes, rosy cheeks, a tiny tongue, and subtle hover motion. Its compact size and light / dark colors match the toolbar.
+- A cream-colored floppy-eared puppy with bright eyes, rosy cheeks, little paws, and a blue collar. It blinks, breathes gently, and wags its tail; hovering makes the tail and ears more playful. Its compact size and light / dark colors match the toolbar, with animations disabled when reduced motion is preferred.
 - Glowing Organize button with GSAP 3D hover parallax.
 - Light / dark themes, colored window stripes, and active highlights.
 - Compact rows with relative times such as Just now / 5m / 2h / 3d.

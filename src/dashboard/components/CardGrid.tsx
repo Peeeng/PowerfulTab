@@ -369,7 +369,7 @@ export default function CardGrid({
     <div className="powerful-list">
       <div className="powerful-list__summary">
         <div className="powerful-window-filter" role="group" aria-label={t('filterWindows')}>
-          <button type="button" aria-pressed={!visibleWindows}
+          <button type="button" aria-pressed={!visibleWindows || visibleWindows.size === windowColors.size}
             title={t('allWindows')} onClick={() => onSelectWindows(null)}>{t('all')}</button>
           {[...windowColors].map(([id, hue]) => {
             const isCurrentWindow = id === currentWindowId;

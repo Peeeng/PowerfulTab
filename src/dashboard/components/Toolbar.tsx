@@ -17,38 +17,65 @@ interface Props {
   onCleanup: () => void;
 }
 
-/** A cheerful floppy-eared puppy resting on the toolbar edge. */
+/** A soft little puppy with a wagging tail and a sleepy blink. */
 function DogDoodle(): JSX.Element {
   return (
-    <svg className="powerful-dog" width="56" height="34" viewBox="0 0 64 38" aria-hidden>
-      {/* Curled tail and a round, soft body. */}
-      <path d="M52 25 Q63 21 59 12" fill="none" stroke="var(--dog-ear, #bd865f)" strokeWidth="4" strokeLinecap="round" />
-      <ellipse cx="44" cy="26" rx="14" ry="8" fill="var(--dog-fill, #f5d6c0)" stroke="var(--dog-line, #5a3a2a)" strokeWidth="1.2" />
-      <ellipse cx="46" cy="32" rx="6" ry="3" fill="var(--dog-fill, #f5d6c0)" stroke="var(--dog-line, #5a3a2a)" strokeWidth="1.2" />
-      {/* Oversized head and floppy caramel ears. */}
-      <path d="M12 17 C12 9 17 5 25 5 C34 5 39 11 39 19 C39 28 33 32 25 32 C17 32 12 27 12 17Z"
-        fill="var(--dog-fill, #f5d6c0)" stroke="var(--dog-line, #5a3a2a)" strokeWidth="1.2" />
-      <path d="M15 9 C9 8 5 15 7 23 C8 29 12 30 15 25 L18 12Z"
-        fill="var(--dog-ear, #bd865f)" stroke="var(--dog-line, #5a3a2a)" strokeWidth="1.2" strokeLinejoin="round" />
-      <path d="M35 9 C41 9 45 17 43 24 C42 29 38 29 35 24 L33 12Z"
-        fill="var(--dog-ear, #bd865f)" stroke="var(--dog-line, #5a3a2a)" strokeWidth="1.2" strokeLinejoin="round" />
-      {/* Bright eyes, soft muzzle, rosy cheeks, and a tiny tongue. */}
-      <circle cx="21" cy="18" r="2.4" fill="var(--dog-line, #5a3a2a)" />
-      <circle cx="31" cy="18" r="2.4" fill="var(--dog-line, #5a3a2a)" />
-      <circle cx="20.3" cy="17.3" r="0.8" fill="#fff" />
-      <circle cx="30.3" cy="17.3" r="0.8" fill="#fff" />
-      <ellipse cx="17" cy="23" rx="2" ry="1.2" fill="#ed9c9b" opacity="0.7" />
-      <ellipse cx="35" cy="23" rx="2" ry="1.2" fill="#ed9c9b" opacity="0.7" />
-      <ellipse cx="26" cy="24" rx="6.5" ry="4" fill="#fff3e7" />
-      <path d="M23.6 21.5 Q26 20.3 28.4 21.5 Q28 24 26 24 Q24 24 23.6 21.5Z" fill="var(--dog-line, #5a3a2a)" />
-      <path d="M26 24 V25 M22 25 Q24 28 26 25 Q28 28 30 25"
-        fill="none" stroke="var(--dog-line, #5a3a2a)" strokeWidth="1" strokeLinecap="round" />
-      <path d="M25.7 26 Q29 25.7 29 28 Q28.8 30.2 27.3 30 Q25.7 29.8 25.7 26Z"
-        fill="#ee9da9" stroke="#bf7081" strokeWidth="0.6" />
-      {/* Little paws over the edge. */}
-      <ellipse cx="17" cy="32" rx="5" ry="3" fill="var(--dog-fill, #f5d6c0)" stroke="var(--dog-line, #5a3a2a)" strokeWidth="1.1" />
-      <ellipse cx="31" cy="32" rx="5" ry="3" fill="var(--dog-fill, #f5d6c0)" stroke="var(--dog-line, #5a3a2a)" strokeWidth="1.1" />
-      <path d="M16 32 V33 M18 32 V33 M30 32 V33 M32 32 V33" stroke="var(--dog-line, #5a3a2a)" strokeWidth="0.7" strokeLinecap="round" opacity="0.6" />
+    <svg className="powerful-dog" width="56" height="34" viewBox="0 0 64 38" aria-hidden focusable="false">
+      <g className="powerful-dog__tail" fill="none" strokeLinecap="round">
+        <path d="M49 26 C58 27 61 19 57 13" stroke="var(--dog-line)" strokeWidth="6.5" />
+        <path d="M49 26 C58 27 61 19 57 13" stroke="var(--dog-ear)" strokeWidth="4.5" />
+        <path d="M58.6 17 Q58.3 14.8 57 13" stroke="var(--dog-muzzle)" strokeWidth="4.5" />
+      </g>
+      <g className="powerful-dog__body">
+        <ellipse cx="43" cy="25" rx="13" ry="8.5" fill="var(--dog-fill)" stroke="var(--dog-line)" strokeWidth="1.2" />
+        <path d="M34 26 Q44 33 54 26 Q53 33 43 33 Q36 33 34 26Z" fill="var(--dog-ear)" opacity="0.18" />
+        <ellipse cx="45" cy="26.5" rx="7" ry="4.5" fill="var(--dog-muzzle)" />
+        <ellipse cx="48" cy="32" rx="6" ry="3" fill="var(--dog-fill)" stroke="var(--dog-line)" strokeWidth="1.1" />
+        <path d="M47 32 V33 M49 32 V33" stroke="var(--dog-line)" strokeWidth="0.7" strokeLinecap="round" opacity="0.5" />
+      </g>
+      <g className="powerful-dog__head">
+        <g className="powerful-dog__ear powerful-dog__ear--left">
+          <path d="M16 8 C8 6 4.5 14 6.5 23 C7.5 28 11 29 14 25 L19 12Z"
+            fill="var(--dog-ear)" stroke="var(--dog-line)" strokeWidth="1.2" strokeLinejoin="round" />
+          <path d="M10 12 Q7 18 10 24" fill="none" stroke="var(--dog-ear-light)" strokeWidth="2" strokeLinecap="round" />
+        </g>
+        <g className="powerful-dog__ear powerful-dog__ear--right">
+          <path d="M35 8 C42 7 46 15 44 23 C43 28 39.5 28.5 36.5 25 L32 12Z"
+            fill="var(--dog-ear)" stroke="var(--dog-line)" strokeWidth="1.2" strokeLinejoin="round" />
+          <path d="M40 12 Q43 18 40 24" fill="none" stroke="var(--dog-ear-light)" strokeWidth="2" strokeLinecap="round" />
+        </g>
+        <path d="M12 18 C10.5 10 16 4 25.5 4 C35 4 40.5 10 39 18 C39 26 33.5 30 25.5 30 C17.5 30 12 26 12 18Z"
+          fill="var(--dog-fill)" stroke="var(--dog-line)" strokeWidth="1.2" />
+        <path d="M21 7 Q23 5 25 7 Q25 4.5 28 6.5" fill="none" stroke="var(--dog-ear-light)" strokeWidth="1.3" strokeLinecap="round" />
+        <ellipse cx="20" cy="16" rx="5" ry="5.5" fill="var(--dog-ear)" opacity="0.14" />
+        <path d="M18.5 12.5 Q20.5 11.5 22 12.5 M29 12.5 Q31 11.5 32.5 12.5"
+          fill="none" stroke="var(--dog-line)" strokeWidth="0.8" strokeLinecap="round" opacity="0.45" />
+        <g className="powerful-dog__eyes">
+          <ellipse cx="20.5" cy="17" rx="2.5" ry="3" fill="var(--dog-line)" />
+          <ellipse cx="30.5" cy="17" rx="2.5" ry="3" fill="var(--dog-line)" />
+          <circle cx="19.8" cy="16" r="0.9" fill="#fff" />
+          <circle cx="29.8" cy="16" r="0.9" fill="#fff" />
+          <circle cx="21.3" cy="18.2" r="0.35" fill="#fff" opacity="0.75" />
+          <circle cx="31.3" cy="18.2" r="0.35" fill="#fff" opacity="0.75" />
+        </g>
+        <ellipse cx="16.5" cy="22" rx="2.5" ry="1.4" fill="#eca0a4" opacity="0.7" />
+        <ellipse cx="35" cy="22" rx="2.5" ry="1.4" fill="#eca0a4" opacity="0.7" />
+        <ellipse cx="25.5" cy="23" rx="7.5" ry="4.8" fill="var(--dog-muzzle)" />
+        <path d="M23 20.5 Q25.5 19.5 28 20.5 Q28 23 25.5 23 Q23 22.5 23 20.5Z" fill="var(--dog-line)" />
+        <ellipse cx="24.5" cy="20.8" rx="1" ry="0.35" fill="#fff" opacity="0.4" />
+        <path d="M25.5 23 V24 M21.5 24 Q23.5 27 25.5 24 Q27.5 27 29.5 24"
+          fill="none" stroke="var(--dog-line)" strokeWidth="0.9" strokeLinecap="round" />
+        <path d="M25.5 25 Q28.5 24.5 28.5 27 Q28.5 29 27 29 Q25.5 28.5 25.5 25Z"
+          fill="#ed9cad" stroke="#ba6b80" strokeWidth="0.6" />
+        <path d="M27 26 V27.5" stroke="#ba6b80" strokeWidth="0.5" strokeLinecap="round" />
+        <path d="M18 29 Q25.5 32 33 29 L33 31 Q25.5 34 18 31Z" fill="#78b5c3" stroke="var(--dog-line)" strokeWidth="0.8" />
+        <circle cx="25.5" cy="32" r="1.6" fill="#f6cc6b" stroke="var(--dog-line)" strokeWidth="0.6" />
+      </g>
+      <g fill="var(--dog-fill)" stroke="var(--dog-line)" strokeLinecap="round">
+        <ellipse cx="16.5" cy="32" rx="4.7" ry="3.1" strokeWidth="1.1" />
+        <ellipse cx="33" cy="32" rx="4.7" ry="3.1" strokeWidth="1.1" />
+        <path d="M15.5 32 V33.2 M17.5 32 V33.2 M32 32 V33.2 M34 32 V33.2" strokeWidth="0.7" opacity="0.5" />
+      </g>
     </svg>
   );
 }

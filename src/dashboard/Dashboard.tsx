@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type {
+  DedupeScope,
   LastAccessedMap,
   RuntimeMessage,
   RuntimeResponse,
@@ -19,6 +20,7 @@ import CardGrid from './components/CardGrid';
 import SettingsDialog from '../components/SettingsDialog';
 import MoveTabDialog from '../components/MoveTabDialog';
 import CleanupDialog from '../components/CleanupDialog';
+import DedupeDialog from '../components/DedupeDialog';
 import TabSearch from './components/TabSearch';
 import { I18nProvider } from '../components/I18nProvider';
 import { getThemeAppearance } from '../core/theme';
@@ -59,6 +61,7 @@ export default function Dashboard(): JSX.Element {
   const [collapsed, setCollapsed] = useState<Set<string>>(new Set());
   const [undo, setUndo] = useState<UndoState | null>(null);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [dedupeOpen, setDedupeOpen] = useState(false);
   const [movingTab, setMovingTab] = useState<TabInfo | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [orderRevision, setOrderRevision] = useState(0);
@@ -271,14 +274,20 @@ export default function Dashboard(): JSX.Element {
     void refresh(true);
   };
 
-  const onDedupe = async (): Promise<void> => {
+  const onDedupe = async (scope: DedupeScope, previewIds: number[]): Promise<void> => {
     setBusy(true);
     setHint({ key: 'deduping' });
-    const r = await send<{ closed: number }>({ type: 'dedupeOnly' });
-    setBusy(false);
-    setHint(r.ok && r.data ? { key: 'deduped', params: { count: r.data.closed } }
-      : { key: 'failed', params: { error: r.error ?? t('unknownError') } });
-    void refresh();
+    try {
+      const r = await send<{ closed: number }>({ type: 'dedupeOnly', payload: { scope, previewIds } });
+      if (!r?.ok || !r.data) throw new Error(r?.error ?? t('unknownError'));
+      setHint({ key: 'deduped', params: { count: r.data.closed } });
+      void refresh();
+    } catch (cause) {
+      setHint({ key: 'failed', params: { error: cause instanceof Error ? cause.message : t('unknownError') } });
+      throw cause;
+    } finally {
+      setBusy(false);
+    }
   };
 
   const onActivate = (tab: TabInfo): void => {
@@ -338,13 +347,14 @@ export default function Dashboard(): JSX.Element {
         theme={settings.theme}
         onTheme={(t: Theme) => void apply({ theme: t })}
         onOrganize={onOrganize}
-        onDedupe={onDedupe}
+        onDedupe={() => setDedupeOpen(true)}
         onSettings={() => setSettingsOpen(true)}
         onCleanup={() => setCleanupScope(visibleWindows ? new Set(visibleWindows) : null)}
       />
 
       {settingsOpen && <SettingsDialog settings={settings} onSave={apply} onPreview={setThemePreview}
         onClose={() => { setThemePreview(null); setSettingsOpen(false); }} />}
+      {dedupeOpen && <DedupeDialog onConfirm={onDedupe} onClose={() => setDedupeOpen(false)} />}
       {cleanupScope !== undefined && <CleanupDialog tabs={tabs} lastAccessed={lastAccessed}
         windowIds={cleanupScope} onConfirm={onCleanup} onClose={() => setCleanupScope(undefined)} />}
       {movingTab && <MoveTabDialog tab={movingTab} onClose={() => setMovingTab(null)} onMoved={() => {

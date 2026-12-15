@@ -126,7 +126,7 @@ chrome.runtime.onMessage.addListener(
             return;
           }
           case 'dedupeOnly': {
-            const n = await dedupeOnly();
+            const n = await dedupeOnly(msg.payload?.scope, msg.payload?.previewIds);
             sendResponse({ ok: true, data: { closed: n } });
             return;
           }

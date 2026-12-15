@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
-import type { RuntimeMessage, RuntimeResponse, Settings, ThemePreview } from '../core/types';
+import type { DedupeScope, RuntimeMessage, RuntimeResponse, Settings, ThemePreview } from '../core/types';
 import { getSettings, setSettings } from '../core/storage';
 import SettingsDialog from '../components/SettingsDialog';
 import DedupeIcon from '../components/DedupeIcon';
+import DedupeDialog from '../components/DedupeDialog';
 import SettingsIcon from '../components/SettingsIcon';
 import { I18nProvider } from '../components/I18nProvider';
 import { getThemeAppearance } from '../core/theme';
@@ -22,6 +23,7 @@ export default function Popup(): JSX.Element {
   const appearance = themePreview ?? settings;
   const { className: themeClass, style: themeStyle } = getThemeAppearance(appearance?.theme ?? 'light', appearance?.customThemeColor);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [dedupeOpen, setDedupeOpen] = useState(false);
   const [stats, setStats] = useState({ tabs: 0, windows: 0, domains: 0 });
   const [busy, setBusy] = useState(false);
   const [hint, setHint] = useState<LocalizedMessage | null>(null);
@@ -58,13 +60,19 @@ export default function Popup(): JSX.Element {
       : { key: 'failed', params: { error: r.error ?? t('unknownError') } });
     void refresh();
   };
-  const dedupe = async () => {
+  const dedupe = async (scope: DedupeScope, previewIds: number[]): Promise<void> => {
     setBusy(true);
-    const r = await send<{ closed: number }>({ type: 'dedupeOnly' });
-    setBusy(false);
-    setHint(r.ok && r.data ? { key: 'deduped', params: { count: r.data.closed } }
-      : { key: 'failed', params: { error: r.error ?? t('unknownError') } });
-    void refresh();
+    try {
+      const r = await send<{ closed: number }>({ type: 'dedupeOnly', payload: { scope, previewIds } });
+      if (!r?.ok || !r.data) throw new Error(r?.error ?? t('unknownError'));
+      setHint({ key: 'deduped', params: { count: r.data.closed } });
+      void refresh();
+    } catch (cause) {
+      setHint({ key: 'failed', params: { error: cause instanceof Error ? cause.message : t('unknownError') } });
+      throw cause;
+    } finally {
+      setBusy(false);
+    }
   };
 
   return (
@@ -78,11 +86,12 @@ export default function Popup(): JSX.Element {
       </section>
       <section className="powerful-popup__actions">
         <button disabled={busy} onClick={() => void organize()} className="primary" title={t('organizeTitle')}>{t('organize')}</button>
-        <button disabled={busy} onClick={() => void dedupe()} title={t('dedupeTitle')} aria-label={t('dedupe')} style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}><DedupeIcon /></button>
+        <button disabled={busy} onClick={() => setDedupeOpen(true)} title={t('dedupeTitle')} aria-label={t('dedupe')} style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}><DedupeIcon /></button>
         <button disabled={busy} onClick={() => setSettingsOpen(true)} aria-label={t('settings')} title={t('settings')}><SettingsIcon /></button>
       </section>
       {settingsOpen && <SettingsDialog settings={settings} onSave={async (next) => { setSettingsState(await setSettings(next)); }}
         onPreview={setThemePreview} onClose={() => { setThemePreview(null); setSettingsOpen(false); }} />}
+      {dedupeOpen && <DedupeDialog onConfirm={dedupe} onClose={() => setDedupeOpen(false)} />}
       <button className="powerful-popup__open" onClick={() => void chrome.tabs.create({ url: chrome.runtime.getURL('index.html') })}>{t('openView')}</button>
       {hint && <div className="powerful-popup__hint">{t(hint.key, hint.params)}</div>}
     </div>

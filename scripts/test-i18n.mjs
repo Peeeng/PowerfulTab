@@ -184,6 +184,50 @@ test('language and theme fields have no hint marker or description association',
   }
 });
 
+test('deduplication defaults to each window and only combines windows when selected', () => {
+  const { dedupe } = load('src/core/dedupe.ts');
+  const tabs = [
+    { id: 1, windowId: 1, url: 'https://example.com/?a=1&b=2#one' },
+    { id: 2, windowId: 1, url: 'https://example.com/?a=1&b=2#one' },
+    { id: 3, windowId: 2, url: 'https://example.com/?a=1&b=2#one' },
+    { id: 4, windowId: 2, url: 'https://example.com/?a=1&b=2#one' },
+    { id: 5, windowId: 1, url: 'https://example.com/?b=2&a=1#one' },
+    { id: 6, windowId: 1, url: 'https://example.com/?a=1&b=2#two' },
+  ];
+  const visits = { 1: 10, 2: 20, 3: 30, 4: 40, 5: 50, 6: 60 };
+  assert.deepEqual(Array.from(dedupe(tabs, visits)), [1, 3]);
+  assert.deepEqual(Array.from(dedupe(tabs, visits, 'perWindow')), [1, 3]);
+  assert.deepEqual(Array.from(dedupe(tabs, visits, 'allWindows')), [3, 2, 1]);
+  assert.deepEqual(Array.from(dedupe(tabs, visits, 'invalid')), [1, 3]);
+  assert.deepEqual(Array.from(dedupe([tabs[0], tabs[1]], {})), [2]);
+  assert.deepEqual(tabs.map(tab => tab.id), [1, 2, 3, 4, 5, 6]);
+});
+
+test('deduplication applies the requested scope, protects tabs, and reports removal failures', async () => {
+  const tabs = [1, 2, 3, 4, 5, 6, 7].map(id => ({
+    id, windowId: id < 3 ? 1 : 2, url: id > 5 ? 'https://protected.example/' : 'https://example.com/',
+    pinned: id === 5, active: false, index: id,
+  }));
+  let removed = [], failure = false;
+  const { dedupeOnly, getDedupeTabIds } = loader({
+    './storage': { async getLastAccessedMap() { return { 1: 10, 2: 20, 3: 30, 4: 40, 5: 50 }; },
+      async getWhitelist() { return { urls: ['https://protected.example/'] }; } },
+  }, { chrome: { tabs: { async query() { return tabs; }, async remove(ids) {
+    if (failure) throw new Error('Removal failed');
+    removed = Array.from(ids);
+  } } } })('src/core/tabs.ts');
+  assert.deepEqual(Array.from(await getDedupeTabIds()), [1, 3]); assert.deepEqual(removed, []);
+  assert.deepEqual(Array.from(await getDedupeTabIds('allWindows')), [3, 2, 1]); assert.deepEqual(removed, []);
+  assert.equal(await dedupeOnly(), 2); assert.deepEqual(removed, [1, 3]);
+  assert.equal(await dedupeOnly('allWindows'), 3); assert.deepEqual(removed, [3, 2, 1]);
+  tabs.push({ id: 8, windowId: 1, url: 'https://example.com/', pinned: false, active: false, index: 8 });
+  tabs[0].pinned = true;
+  assert.equal(await dedupeOnly('allWindows', [3, 2, 1]), 2); assert.deepEqual(removed, [3, 2]);
+  assert.equal(await dedupeOnly('allWindows', []), 0);
+  failure = true;
+  await assert.rejects(dedupeOnly('perWindow'), /Removal failed/);
+});
+
 function find(node, predicate) {
   if (!node || typeof node !== 'object') return;
   if (predicate(node)) return node;
@@ -192,6 +236,150 @@ function find(node, predicate) {
     if (found) return found;
   }
 }
+
+function dedupeDialogHarness(language, getDedupeTabIds, onConfirm) {
+  let slots = [], index = 0, dirty = false, pending = [], tree, closes = 0;
+  const t = createTranslator(language);
+  const react = { ...React,
+    useState(initial) {
+      const i = index++; slots[i] ??= { value: initial };
+      return [slots[i].value, value => {
+        slots[i].value = typeof value === 'function' ? value(slots[i].value) : value;
+        dirty = true;
+      }];
+    },
+    useRef(initial) { const i = index++; return slots[i] ??= { current: initial }; },
+    useEffect(fn, deps) {
+      const i = index++, old = slots[i];
+      if (!old || deps.some((value, j) => !Object.is(value, old.deps[j]))) {
+        pending.push(() => { old?.cleanup?.(); slots[i] = { deps, cleanup: fn() }; });
+      }
+    },
+  };
+  const Dialog = loader({ react, '../core/tabs': { getDedupeTabIds },
+    './I18nProvider': { useI18n: () => t },
+  }, { Error })('src/components/DedupeDialog.tsx').default;
+  const render = () => {
+    do {
+      dirty = false; index = 0;
+      tree = Dialog({ onConfirm, onClose() { closes++; } });
+      const effects = pending; pending = []; effects.forEach(fn => fn());
+    } while (dirty);
+    return tree;
+  };
+  return { render, async settle() { await new Promise(resolve => setImmediate(resolve)); return render(); },
+    get closes() { return closes; }, dispose() { slots.forEach(slot => slot.cleanup?.()); },
+  };
+}
+
+const submitDedupe = tree => find(tree, n => n.type === 'form').props.onSubmit({ preventDefault() {} });
+const dedupeButton = tree => find(tree, n => n.type === 'button' && n.props.type === 'submit');
+
+test('deduplication dialog previews counts and confirms the selected scope once with cancellation and errors', async () => {
+  for (const language of ['en', 'zh-CN']) {
+    const t = createTranslator(language), calls = [];
+    let resolveConfirm;
+    const h = dedupeDialogHarness(language, async scope => scope === 'perWindow' ? [1] : [1, 3],
+      (scope, ids) => { calls.push({ scope, ids }); return new Promise(resolve => { resolveConfirm = resolve; }); });
+    let tree = h.render();
+    assert.equal(dedupeButton(tree).props.disabled, true);
+    submitDedupe(tree); assert.deepEqual(calls, []);
+    tree = await h.settle();
+    assert.equal(find(tree, n => n.props?.value === 'perWindow').props['aria-pressed'], true);
+    assert.equal(find(tree, n => n.props?.value === 'allWindows').props['aria-pressed'], false);
+    assert.equal(find(tree, n => n.props?.type === 'radio'), undefined);
+    assert.equal(find(tree, n => n.props?.role === 'status'), undefined);
+    assert.equal(dedupeButton(tree).props.children, t('dedupeCount', { count: 1 }));
+    find(tree, n => n.type === 'button' && n.props.children === t('cancel')).props.onClick();
+    find(tree, n => n.type === 'dialog').props.onCancel({ preventDefault() {} });
+    const surface = { getBoundingClientRect() { return { left: 0, right: 10, top: 0, bottom: 10 }; } };
+    find(tree, n => n.type === 'dialog').props.onClick({ target: surface, currentTarget: surface, clientX: 20, clientY: 20 });
+    assert.equal(h.closes, 3); assert.deepEqual(calls, []);
+    find(tree, n => n.props?.value === 'allWindows').props.onClick(); tree = h.render();
+    assert.equal(dedupeButton(tree).props.disabled, true);
+    tree = await h.settle();
+    assert.equal(find(tree, n => n.props?.role === 'status'), undefined);
+    assert.equal(dedupeButton(tree).props.children, t('dedupeCount', { count: 2 }));
+    let focused;
+    const keyDown = key => find(tree, n => n.props?.value === 'allWindows').props.onKeyDown({ key,
+      preventDefault() {}, currentTarget: { parentElement: { querySelector(selector) {
+        return { focus() { focused = selector; } };
+      } } },
+    });
+    keyDown('Home'); tree = h.render(); tree = await h.settle();
+    assert.equal(find(tree, n => n.props?.value === 'perWindow').props['aria-pressed'], true);
+    assert.equal(focused, '[value="perWindow"]');
+    keyDown('ArrowDown'); tree = h.render(); tree = await h.settle();
+    submitDedupe(tree); submitDedupe(tree); tree = h.render();
+    assert.deepEqual(calls, [{ scope: 'allWindows', ids: [1, 3] }]);
+    assert.equal(find(tree, n => n.props?.value === 'perWindow').props.disabled, true);
+    assert.equal(dedupeButton(tree).props.disabled, true);
+    let prevented = false;
+    find(tree, n => n.type === 'dialog').props.onCancel({ preventDefault() { prevented = true; } });
+    find(tree, n => n.type === 'dialog').props.onClick({ target: surface, currentTarget: surface, clientX: 20, clientY: 20 });
+    assert.equal(prevented, true); assert.equal(h.closes, 3);
+    resolveConfirm(); tree = await h.settle(); assert.equal(h.closes, 4); h.dispose();
+    const failure = dedupeDialogHarness(language, async () => [7], async () => { throw new Error('Removal failed'); });
+    failure.render(); tree = await failure.settle();
+    assert.equal(find(tree, n => n.props?.value === 'perWindow').props['aria-pressed'], true);
+    submitDedupe(tree); tree = await failure.settle();
+    assert.equal(failure.closes, 0);
+    assert.ok(find(tree, n => n.props?.role === 'alert').props.children.includes('Removal failed'));
+    assert.equal(dedupeButton(tree).props.disabled, false); failure.dispose();
+  }
+});
+
+test('deduplication preview ignores stale scope results and blocks empty or failed previews', async () => {
+  const requests = [], calls = [];
+  const h = dedupeDialogHarness('zh-CN', scope => new Promise((resolve, reject) => { requests.push({ scope, resolve, reject }); }),
+    async (scope, ids) => { calls.push({ scope, ids }); });
+  let tree = h.render();
+  find(tree, n => n.props?.value === 'allWindows').props.onClick(); tree = h.render();
+  requests[1].resolve([]); tree = await h.settle();
+  assert.equal(dedupeButton(tree).props.children, '去重 0 个标签');
+  requests[0].resolve([1, 2, 3]); tree = await h.settle();
+  assert.equal(dedupeButton(tree).props.disabled, true);
+  assert.equal(find(tree, n => n.props?.role === 'status'), undefined);
+  submitDedupe(tree); assert.deepEqual(calls, []);
+  find(tree, n => n.props?.value === 'perWindow').props.onClick(); tree = h.render();
+  requests[2].reject(new Error('Preview failed')); tree = await h.settle();
+  assert.ok(find(tree, n => n.props?.role === 'alert').props.children.includes('Preview failed'));
+  assert.equal(dedupeButton(tree).props.disabled, true);
+  submitDedupe(tree); assert.deepEqual(calls, []); h.dispose();
+});
+
+test('dashboard and popup open deduplication choices before sending the selected scope', async () => {
+  for (const file of ['src/dashboard/Dashboard.tsx', 'src/popup/Popup.tsx']) {
+    let slots = [{ ...defaultSettings }], index = 0;
+    const messages = [];
+    const mockReact = { ...React, useEffect() {}, useLayoutEffect() {}, useMemo: fn => fn(), useRef: () => ({ current: null }),
+      useState(initial) {
+        const i = index++;
+        if (!(i in slots)) slots[i] = typeof initial === 'function' ? initial() : initial;
+        return [slots[i], value => { slots[i] = typeof value === 'function' ? value(slots[i]) : value; }];
+      },
+    };
+    const View = loader({ react: mockReact, '../core/storage': { async getSettings() { return defaultSettings; }, async getCreatedAtMap() { return {}; } },
+      '../core/tabs': { async queryAllTabs() { return []; } },
+    }, { chrome: { runtime: { sendMessage(message, callback) { messages.push(message); callback({ ok: true, data: message.type === 'dedupeOnly' ? { closed: 2 } : {} }); } },
+      tabs: { async query() { return []; } }, windows: { async getLastFocused() { return { id: 1 }; }, async getCurrent() { return { id: 1 }; } },
+    } })(file).default;
+    const render = () => { index = 0; return View(); };
+    const open = () => {
+      const tree = render();
+      if (file.includes('Dashboard')) find(tree, n => typeof n.props?.onDedupe === 'function').props.onDedupe();
+      else find(tree, n => n.type === 'button' && n.props['aria-label'] === 'Deduplicate').props.onClick();
+      return find(render(), n => n.type?.name === 'DedupeDialog');
+    };
+    let dialog = open(); assert.ok(dialog); assert.equal(messages.length, 0);
+    dialog.props.onClose(); assert.equal(messages.length, 0);
+    for (const scope of ['perWindow', 'allWindows']) {
+      dialog = open(); await dialog.props.onConfirm(scope, [1, 3]); dialog.props.onClose();
+      const sent = messages.filter(message => message.type === 'dedupeOnly');
+      assert.equal(sent.at(-1).payload.scope, scope); assert.deepEqual(Array.from(sent.at(-1).payload.previewIds), [1, 3]);
+    }
+  }
+});
 
 test('settings language and theme changes are drafts; Save applies and Cancel never saves', async () => {
   let slots = [], index = 0, saved, closes = 0;

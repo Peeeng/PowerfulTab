@@ -3,6 +3,7 @@ import { applyGroupingRules, applyTabGroups, groupByDomain } from './grouping';
 import { applySort } from './sort';
 import { getCreatedAtMap, getLastAccessedMap, getSettings, getWhitelist } from './storage';
 import type {
+  DedupeScope,
   OrganizeSummary,
   SortScope,
   TabInfo,
@@ -90,7 +91,8 @@ export async function organizeAll(): Promise<OrganizeSummary> {
   };
 }
 
-export async function dedupeOnly(): Promise<number> {
+/** 只读取重复标签，用于去重前预览。 */
+export async function getDedupeTabIds(scope: DedupeScope = 'perWindow'): Promise<number[]> {
   const [allTabs, lastAccessed, wl] = await Promise.all([
     queryAllTabs(),
     getLastAccessedMap(),
@@ -98,13 +100,15 @@ export async function dedupeOnly(): Promise<number> {
   ]);
   const wlSet = new Set(wl.urls);
   const eligible = filterEligible(allTabs, wlSet);
-  const toClose = dedupe(eligible, lastAccessed);
+  return dedupe(eligible, lastAccessed, scope);
+}
+
+export async function dedupeOnly(scope: DedupeScope = 'perWindow', previewIds?: readonly number[]): Promise<number> {
+  const ids = await getDedupeTabIds(scope);
+  const preview = previewIds ? new Set(previewIds) : null;
+  const toClose = preview ? ids.filter((id) => preview.has(id)) : ids;
   if (toClose.length > 0) {
-    try {
-      await chrome.tabs.remove(toClose);
-    } catch (e) {
-      console.warn('[PowerfulTab] remove failed', e);
-    }
+    await chrome.tabs.remove(toClose);
   }
   return toClose.length;
 }

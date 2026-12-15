@@ -79,7 +79,7 @@ export default function CleanupDialog({ tabs, lastAccessed, windowIds, onConfirm
         <p>{windowIds ? t('cleanupSelectedWindows', { count: windowIds.size }) : t('cleanupAllWindows')}</p>
         <p>{t('cleanupProtected')}</p>
         {ids.length > (chrome.sessions.MAX_SESSION_RESULTS ?? 25) && <p>{t('cleanupUndoLimit')}</p>}
-        {!error && <p role="status" aria-live="polite">{t(busy ? 'closingTabs' : whitelist ? 'cleanupPreview' : 'loadingCleanup', { count: ids.length })}</p>}
+        {!error && (busy || !whitelist) && <p role="status" aria-live="polite">{t(busy ? 'closingTabs' : 'loadingCleanup')}</p>}
         {error && <p role="alert">{t('cleanupFailed', { error })}</p>}
         <div className="powerful-settings__actions">
           <button type="button" disabled={busy} onClick={onClose}>{t('cancel')}</button>

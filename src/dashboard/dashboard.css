@@ -332,26 +332,46 @@ html, body, #root {
 
 /* ----- The cheerful puppy ----- */
 .powerful-dog {
-  --dog-ear: #bd865f;
+  --dog-ear: #c68f67;
+  --dog-ear-light: #e2b28a;
+  --dog-muzzle: #fff5e7;
   flex-shrink: 0;
   margin-left: 2px;
   transform-origin: 50% 100%;
   transition: transform 0.4s cubic-bezier(0.5, 1.6, 0.4, 1);
   pointer-events: none;
-  --dog-fill: #f5d6c0;
-  --dog-line: #5a3a2a;
+  --dog-fill: #f6dfc5;
+  --dog-line: #50382c;
+  filter: drop-shadow(0 1px 1px rgba(60, 35, 20, 0.12));
 }
 .powerful-dash.powerful-dark .powerful-dog {
-  --dog-ear: #c5946a;
+  --dog-ear: #d09a72;
+  --dog-ear-light: #e7bc95;
   /* 暗黑模式：用更亮的奶油身体 + 深可可线条，保证 5 官清晰可辨 */
-  --dog-fill: #f0d8be;
-  --dog-line: #2a1a12;
-  opacity: 0.92;
+  --dog-fill: #f4dec4;
+  --dog-line: #39271e;
   filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.45));
 }
-.powerful-dash.powerful-dark .powerful-toolbar:hover .powerful-dog { opacity: 1; }
 .powerful-toolbar:hover .powerful-dog { transform: rotate(-3deg) translateY(-1px); }
+.powerful-dog__tail { transform-origin: 49px 26px; animation: powerful-dog-wag 1s ease-in-out infinite; }
+.powerful-dog__body { transform-origin: 43px 33px; animation: powerful-dog-breathe 3.2s ease-in-out infinite; }
+.powerful-dog__head { transform-origin: 25.5px 29px; animation: powerful-dog-nod 4.4s ease-in-out infinite; }
+.powerful-dog__ear { animation: powerful-dog-ear 4.4s ease-in-out infinite; }
+.powerful-dog__ear--left { transform-origin: 16px 9px; }
+.powerful-dog__ear--right { transform-origin: 35px 9px; animation-direction: reverse; }
+.powerful-dog__eyes { transform-box: fill-box; transform-origin: center; animation: powerful-dog-blink 5.8s linear infinite; }
+.powerful-toolbar:hover .powerful-dog__tail { animation-duration: 0.35s; }
+.powerful-toolbar:hover .powerful-dog__ear { animation-duration: 1.1s; }
+@keyframes powerful-dog-wag { 0%, 100% { transform: rotate(-12deg); } 50% { transform: rotate(14deg); } }
+@keyframes powerful-dog-breathe { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(1.035); } }
+@keyframes powerful-dog-nod { 0%, 100% { transform: rotate(-1deg); } 50% { transform: translateY(-0.5px) rotate(1.5deg); } }
+@keyframes powerful-dog-ear { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(3deg); } }
+@keyframes powerful-dog-blink {
+  0%, 40%, 44%, 47%, 51%, 100% { transform: scaleY(1); }
+  42%, 49% { transform: scaleY(0.08); }
+}
 @media (prefers-reduced-motion: reduce) {
+  .powerful-dog, .powerful-dog * { animation: none !important; transition: none !important; }
   .powerful-toolbar:hover .powerful-dog { transform: none; }
 }
 

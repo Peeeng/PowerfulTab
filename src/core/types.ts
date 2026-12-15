@@ -26,6 +26,7 @@ export interface DomainGroup {
 export type SortMode = 'lastAccessed' | 'domain';
 export type SortScope = 'perWindow' | 'merged';
 export type GroupMode = 'domain' | 'path';
+export type DedupeScope = 'perWindow' | 'allWindows';
 export type Theme = 'light' | 'dark' | 'custom';
 export type Language = 'en' | 'zh-CN';
 
@@ -69,7 +70,7 @@ export type LastAccessedMap = Record<number, number>;
 export type RuntimeMessage =
   | { type: 'getLastAccessed' }
   | { type: 'organizeAll' }
-  | { type: 'dedupeOnly' }
+  | { type: 'dedupeOnly'; payload?: { scope: DedupeScope; previewIds?: number[] } }
   | { type: 'sortOnly'; payload: { sortScope: SortScope } }
   | { type: 'groupOnly' };
 
