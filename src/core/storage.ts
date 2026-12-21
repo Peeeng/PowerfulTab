@@ -1,12 +1,27 @@
-import type { Settings, Whitelist, LastAccessedMap } from './types';
+import type { AutoCleanupSettings, Settings, Whitelist, LastAccessedMap } from './types';
 import { migrateStorage } from './storage-migration';
 import { normalizeLanguage } from './i18n';
+import { resolveLastAccessed } from './last-accessed';
+import { AUTO_CLEANUP_KEY, normalizeAutoCleanupSettings } from './auto-cleanup';
 import { DEFAULT_CUSTOM_THEME_COLOR, normalizeTheme, normalizeThemeColor } from './theme';
 
 const SETTINGS_KEY = 'powerfultab.settings';
 const WHITELIST_KEY = 'powerfultab.whitelist';
 const LAST_ACCESSED_KEY = 'powerfultab.lastAccessed';
 const SEARCH_HISTORY_KEY = 'powerfultab.searchHistory';
+
+export async function getAutoCleanupSettings(): Promise<AutoCleanupSettings> {
+  await migrateStorage();
+  const stored = await chrome.storage.local.get(AUTO_CLEANUP_KEY);
+  return normalizeAutoCleanupSettings(stored[AUTO_CLEANUP_KEY]);
+}
+
+export async function setAutoCleanupSettings(settings: AutoCleanupSettings): Promise<AutoCleanupSettings> {
+  await migrateStorage();
+  const next = normalizeAutoCleanupSettings(settings);
+  await chrome.storage.local.set({ [AUTO_CLEANUP_KEY]: next });
+  return next;
+}
 
 export async function getSearchHistory(count = 1): Promise<string[]> {
   await migrateStorage();
@@ -138,19 +153,41 @@ export async function getLastAccessedMap(): Promise<LastAccessedMap> {
   return stored ?? {};
 }
 
-export async function setLastAccessedMap(map: LastAccessedMap): Promise<void> {
-  await migrateStorage();
-  await chrome.storage.local.set({ [LAST_ACCESSED_KEY]: map });
+let lastAccessedWrite = Promise.resolve();
+
+/** 所有访问记录的读改写共用队列，避免同时创建、切换、关闭标签时互相覆盖。 */
+function mutateLastAccessed(change: (map: LastAccessedMap) => boolean): Promise<void> {
+  const write = lastAccessedWrite.catch(() => undefined).then(async () => {
+    const map = await getLastAccessedMap();
+    if (change(map)) await chrome.storage.local.set({ [LAST_ACCESSED_KEY]: map });
+  });
+  lastAccessedWrite = write;
+  return write;
 }
 
-export async function updateLastAccessed(tabId: number, ts: number = Date.now()): Promise<void> {
-  const map = await getLastAccessedMap();
-  map[tabId] = ts;
-  await setLastAccessedMap(map);
+export function mergeLastAccessedMap(records: LastAccessedMap): Promise<void> {
+  return mutateLastAccessed((map) => {
+    let changed = false;
+    for (const [id, value] of Object.entries(records)) {
+      const tabId = Number(id);
+      const timestamp = resolveLastAccessed(map[tabId], value);
+      if (timestamp > 0 && timestamp !== map[tabId]) {
+        map[tabId] = timestamp;
+        changed = true;
+      }
+    }
+    return changed;
+  });
 }
 
-export async function removeLastAccessed(tabId: number): Promise<void> {
-  const map = await getLastAccessedMap();
-  delete map[tabId];
-  await setLastAccessedMap(map);
+export function updateLastAccessed(tabId: number, ts: number = Date.now()): Promise<void> {
+  return mergeLastAccessedMap({ [tabId]: ts });
+}
+
+export function removeLastAccessed(tabId: number): Promise<void> {
+  return mutateLastAccessed((map) => {
+    if (!(tabId in map)) return false;
+    delete map[tabId];
+    return true;
+  });
 }

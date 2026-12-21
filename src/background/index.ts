@@ -7,14 +7,17 @@ import {
 import {
   getLastAccessedMap,
   removeLastAccessed,
-  setLastAccessedMap,
+  mergeLastAccessedMap,
   updateLastAccessed,
   recordTabCreation,
 } from '../core/storage';
 import type { RuntimeMessage, RuntimeResponse } from '../core/types';
+import { getTabLastAccessedMap } from '../core/last-accessed';
 import { registerGroupInheritance } from './inherit-group';
+import { registerAutoCleanup } from './auto-cleanup';
 
 registerGroupInheritance();
+registerAutoCleanup();
 
 function notifySearch(windowId: number): void {
   const send = (): void => {
@@ -70,44 +73,15 @@ chrome.tabs.onRemoved.addListener((tabId) => {
   void removeLastAccessed(tabId);
 });
 
-/**
- * 仅为缺失时间戳的 tab 兜底：
- * - 优先使用 Chrome 121+ 提供的 tab.lastAccessed（毫秒精度的真实时间）
- * - 否则按 tab 索引错开兜底（避免全部并列"刚刚"）
- * - 已有时间戳的 tab 一律保留，不覆盖
- */
+/** 用浏览器提供的真实访问记录补缺；合并时保留较新的扩展事件记录。 */
 async function bootstrapLastAccessed(): Promise<void> {
-  const [tabs, existing] = await Promise.all([
-    chrome.tabs.query({}),
-    getLastAccessedMap(),
-  ]);
-  const next = { ...existing };
-  const now = Date.now();
-  let touched = false;
-  // 按 index 倒序：越靠右假设越"旧"（仅为兜底，体感上比统一 now 更合理）
-  const ordered = [...tabs].sort((a, b) => (a.index ?? 0) - (b.index ?? 0));
-  ordered.forEach((t, i) => {
-    if (t.id == null) return;
-    if (next[t.id]) return; // 保留已有
-    const real = (t as chrome.tabs.Tab & { lastAccessed?: number }).lastAccessed;
-    if (typeof real === 'number' && real > 0) {
-      next[t.id] = real;
-    } else {
-      // 错开 1 秒，避免被一锅端识别为"刚刚"
-      next[t.id] = now - i * 1000;
-    }
-    touched = true;
-  });
-  if (touched) await setLastAccessedMap(next);
+  const tabs = await chrome.tabs.query({});
+  const known = tabs.flatMap((tab) => tab.id == null ? [] : [{ id: tab.id, lastAccessed: tab.lastAccessed }]);
+  await mergeLastAccessedMap(getTabLastAccessedMap(known, {}));
 }
 
-chrome.runtime.onStartup.addListener(() => {
-  void bootstrapLastAccessed();
-});
-
-chrome.runtime.onInstalled.addListener(() => {
-  void bootstrapLastAccessed();
-});
+// 后台每次启动都补齐已有标签，覆盖安装、浏览器重启及后台唤醒的情况。
+void bootstrapLastAccessed().catch(console.warn);
 
 // 消息桥
 chrome.runtime.onMessage.addListener(

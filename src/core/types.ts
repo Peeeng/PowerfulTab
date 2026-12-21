@@ -54,6 +54,13 @@ export interface Settings {
 
 export type ThemePreview = Pick<Settings, 'theme' | 'customThemeColor'>;
 
+export interface AutoCleanupSettings {
+  enabled: boolean;
+  retentionHours: number;
+  /** null 表示全部窗口，空数组表示没有选中的窗口，不能扩大为全部窗口。 */
+  windowIds: number[] | null;
+}
+
 export interface Whitelist {
   /** 用户手动锁定不参与整理的 url 列表 */
   urls: string[];

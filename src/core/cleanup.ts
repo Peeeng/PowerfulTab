@@ -1,4 +1,5 @@
 import type { LastAccessedMap, TabInfo } from './types';
+import { resolveLastAccessed } from './last-accessed';
 
 export const RETENTION_PERIODS = [
   { label: '1h', hours: 1 }, { label: '2h', hours: 2 },
@@ -8,10 +9,6 @@ export const RETENTION_PERIODS = [
   { label: '7d', hours: 168 }, { label: '15d', hours: 360 },
 ] as const;
 export const DEFAULT_RETENTION_INDEX = 7;
-
-function validTimestamp(value: number | undefined): number {
-  return typeof value === 'number' && Number.isFinite(value) && value > 0 ? value : 0;
-}
 
 /** Use the newer visit record; unknown visits and protected tabs are retained. */
 export function selectStaleTabIds(
@@ -25,7 +22,7 @@ export function selectStaleTabIds(
   return tabs.filter((tab) => {
     if (windowIds && !windowIds.has(tab.windowId)) return false;
     if (tab.pinned || whitelist.has(tab.url) || tab.url.startsWith('chrome-extension://')) return false;
-    const visited = Math.max(validTimestamp(lastAccessed[tab.id]), validTimestamp(tab.lastAccessed));
+    const visited = resolveLastAccessed(lastAccessed[tab.id], tab.lastAccessed);
     return visited > 0 && visited < cutoff;
   }).map((tab) => tab.id);
 }

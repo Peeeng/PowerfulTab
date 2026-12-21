@@ -808,7 +808,7 @@ test('changing language preserves the current query and auto-clear deadline', ()
   slots.forEach((slot) => slot.cleanup?.());
 });
 
-test('metadata and store listing respect character limits and have no extra permissions', () => {
+test('metadata and store listing respect character limits and use the declared permissions', () => {
   const src = readFileSync(resolve(root, 'manifest.config.ts'), 'utf8');
   const description = src.match(/description:\s*\n\s*'([^']+)'/)[1];
   assert.ok(description.length <= 132 && /\p{Script=Han}/u.test(description));
@@ -816,6 +816,6 @@ test('metadata and store listing respect character limits and have no extra perm
   const short = listing.match(/## 简短描述[^\n]*\n\n```text\n([^\n]+)/)[1];
   assert.ok(short.length <= 132);
   assert.equal(description, short);
-  assert.ok(src.includes("permissions: ['tabs', 'tabGroups', 'sessions', 'storage', 'favicon', 'sidePanel']"));
+  assert.ok(src.includes("permissions: ['tabs', 'tabGroups', 'sessions', 'storage', 'favicon', 'sidePanel', 'alarms']"));
   for (const path of ['index.html', 'sidepanel.html', 'popup.html']) assert.ok(readFileSync(resolve(root, path), 'utf8').includes('lang="en"'));
 });

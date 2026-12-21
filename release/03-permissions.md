@@ -19,7 +19,7 @@ PowerfulTab does not use remote code. All JavaScript, dependencies, pinyin dicti
 ## tabs
 
 ```text
-Reads open tabs' URLs, titles, icons, and activity to display and search tabs, group by domain or path, deduplicate exact URLs, and sort by visit time. It also activates, duplicates, closes, and moves tabs when requested. The extension does not read page bodies or inject scripts into websites. Tab data is processed locally and not uploaded.
+读取已打开标签页的网址、标题、图标和访问状态，用于展示、搜索、按域名或路径分组、精确去重和按访问时间排序。根据用户请求激活、复制、关闭或移动标签；仅在用户保存开启自动清理后，按所选保留时长和窗口范围定期关闭旧标签，并保护固定、白名单、正在使用及访问时间未知的标签。不读取网页正文或向网页注入脚本，数据在本地处理，不上传。
 ```
 
 ## tabGroups
@@ -37,7 +37,7 @@ Supports Undo after manual tab or group closing by querying recently closed sess
 ## storage
 
 ```text
-Uses chrome.storage.local for language, theme, grouping mode, both grouping whitelists, group-size limits, tab-order preferences, search retention, search clear delay, search history, and creation/visit timestamps. chrome.storage.session temporarily stores active-tab ID history for new-tab group inheritance. Search retention can be set to 0. Stored data is not uploaded.
+使用 chrome.storage.local 保存语言、主题、分组模式、两份分组白名单、分组数量限制、标签排序、最近访问数量、搜索记录与清空时间、标签创建及访问时间，以及自动清理开关、保留时长和指定窗口编号。chrome.storage.session 临时保存新标签分组继承使用的活动标签编号历史。搜索历史可设为 0，所有已保存数据均不上传。
 ```
 
 ## sidePanel
@@ -50,6 +50,12 @@ Displays the PowerfulTab tab manager in Chrome's side panel so users can browse,
 
 ```text
 Uses Chrome's extension /_favicon/ endpoint to display site icons in tab lists so users can identify websites. It does not read page bodies or upload tab data to the extension developer.
+```
+
+## alarms
+
+```text
+仅在用户保存开启自动清理后，每 10 分钟调度后台清理旧标签；关闭弹窗或侧边栏后仍可执行。按用户选择的保留时长与窗口范围处理，保留固定标签、白名单、正在使用的标签及未知访问时间。关闭自动清理后取消对应定时任务。所有处理均在本地完成。
 ```
 
 ## Data-use disclosure

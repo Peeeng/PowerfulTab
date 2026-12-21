@@ -102,7 +102,7 @@ Selecting a scope previews how many duplicate tabs will be closed. The confirmat
 
 No tracking parameters are stripped. Different pages are never closed just because a domain or path matches. Pinned tabs and protected URLs are excluded. The tab with the greatest last-visited timestamp survives; ties keep the earlier input tab.
 
-Last-visited timestamps come from activation, creation, and URL-change events, not reading duration. Existing tabs use Chrome's `lastAccessed` when available, otherwise a fallback.
+Last-visited timestamps come from activation, creation, and URL-change events, not reading duration. The list uses the newer valid timestamp from extension records and Chrome's `lastAccessed`. The background merges browser records when it starts; unknown times remain `—` without an assumed timestamp. Visit-record writes are serialized to preserve concurrent tab events.
 
 ## Settings
 
@@ -169,6 +169,10 @@ Cleanup applies to the selected windows, independently of search keywords. It re
 
 A 5-second Undo is offered when Chrome provides restorable tab or window sessions. Chrome retains a limited number of closed sessions, so a large batch may be only partly recoverable; the dialog indicates this when the preview exceeds that limit.
 
+清理弹窗还提供“每 10 分钟自动清理”，默认关闭。选择保留时长和窗口范围后，点击“保存自动清理设置”开启；首次清理约在 10 分钟后，关闭弹窗或侧边栏后仍由浏览器后台执行。修改滑块或开关后需要再次保存，取消不会保存未应用的修改。自动清理还会保留各窗口正在使用的标签，并在关闭前重新核对记录和保护规则；关闭失败时留待后续周期重试。
+
+全部窗口的计划在浏览器重启后继续生效；指定窗口的计划会暂停，需要重新选窗并开启。浏览器关闭或设备休眠时不执行，浏览器恢复运行后按其定时任务调度；浏览器可能延迟执行。自动清理不显示手动清理的撤销提示，可使用浏览器仍保留的关闭记录恢复。
+
 ## Rendering logic
 
 Dashboard and CardGrid power both the full tab manager and side panel:
@@ -222,7 +226,7 @@ Generate a release ZIP with `npm run release`; output: `release/dist.zip`.
 
 After editing source, run `npm run build`, reload the extension in Chrome, and close / reopen existing side panels or tab-manager pages. Reloading an old extracted ZIP does not load this repository's new `dist/` code.
 
-普通构建不会更新 `release/dist.zip`，准备发布时请运行 `npm run release` 重新生成。目前已准备 **0.1.20**：去重前选择范围，默认同窗口，按钮显示数量；同步全部窗口选中状态，优化小狗造型和动画，详见[发布说明](release/19-v0.1.20.md)。发布说明和商店描述默认使用简体中文。截图已恢复为无装饰卡片效果的原图，公开上传前仍需检查隐私信息。发布材料已准备不代表已提交审核或上架。
+普通构建不会更新 `release/dist.zip`，准备发布时请运行 `npm run release` 重新生成。目前已准备 **0.1.21**：新增每 10 分钟后台自动清理，保存保留时长和窗口范围；修复访问时间缺失及并发写入覆盖，详见[发布说明](release/20-v0.1.21.md)。发布说明和商店描述默认使用简体中文。截图已恢复为无装饰卡片效果的原图，公开上传前仍需检查隐私信息。发布材料已准备不代表已提交审核或上架。
 
 ## Development
 
@@ -271,6 +275,7 @@ Preferences (including language), whitelists, search history, and timestamps sta
 | `storage` | Local settings, history, timestamps, session state |
 | `sidePanel` | Show the tab manager in Chrome's side panel |
 | `favicon` | Display site icons |
+| `alarms` | 用户开启后，每 10 分钟唤醒后台执行旧标签清理 |
 
 Language support adds no permissions, remote code, translation services, or uploads.
 

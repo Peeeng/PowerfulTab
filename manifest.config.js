@@ -2,8 +2,8 @@ import { defineManifest } from '@crxjs/vite-plugin';
 export default defineManifest({
     manifest_version: 3,
     name: 'PowerfulTab',
-    version: '0.1.20',
-    description: '按域名或路径整理标签页，清理重复网址，跨窗口搜索并筛选标签页。支持侧边栏管理，数据仅在本地处理，不上传。',
+    version: '0.1.21',
+    description: '按域名或路径整理标签页，清理重复网址，跨窗口搜索筛选；支持每 10 分钟自动清理旧标签、侧边栏管理，数据仅在本地处理，不上传。',
     action: {
         default_title: 'PowerfulTab · Open Side Panel',
     },
@@ -21,7 +21,8 @@ export default defineManifest({
     //   storage     - Local settings, language, history, and timestamps
     //   sidePanel   - Display the dashboard in Chrome's side panel
     //   favicon     - Display site icons in tab rows
-    permissions: ['tabs', 'tabGroups', 'sessions', 'storage', 'favicon', 'sidePanel'],
+    //   alarms      - 用户开启后每 10 分钟执行后台清理
+    permissions: ['tabs', 'tabGroups', 'sessions', 'storage', 'favicon', 'sidePanel', 'alarms'],
     icons: {
         '16': 'src/assets/icons/icon-16.png',
         '32': 'src/assets/icons/icon-32.png',

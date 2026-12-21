@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { LastAccessedMap, TabInfo } from '../../core/types';
 import { applyGroupingRules, groupByDomain, safeHostname } from '../../core/grouping';
 import { matchesTabSearch } from '../../core/search';
+import { getTabLastAccessedMap } from '../../core/last-accessed';
 import { assignWindowColors } from '../../core/window-colors';
 import { useStableTabOrder } from './useStableTabOrder';
 import { useDeletionDelayedGroups } from './useDeletionDelayedGroups';
@@ -257,7 +258,7 @@ function Row({ tab, ts, active, focused, windowHue, showHost, onActivate, onDupl
 export default function CardGrid({
   tabs,
   searchQuery,
-  lastAccessed,
+  lastAccessed: recordedLastAccessed,
   createdAt,
   groupTabSort,
   orderRevision,
@@ -280,6 +281,7 @@ export default function CardGrid({
   onCloseGroup,
 }: Props): JSX.Element {
   const t = useI18n();
+  const lastAccessed = useMemo(() => getTabLastAccessedMap(tabs, recordedLastAccessed), [tabs, recordedLastAccessed]);
   const [recentAccessed, setRecentAccessed] = useState(lastAccessed);
   // Compare timestamp values, not refreshed object identities. Activation
   // highlighting and ordinary tab refreshes must not restart this debounce.
