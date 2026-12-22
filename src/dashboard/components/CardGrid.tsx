@@ -305,11 +305,13 @@ export default function CardGrid({
     const live = new Set([...selectedWindows].filter((id) => windowColors.has(id)));
     return live.size > 0 ? live : null;
   }, [selectedWindows, windowColors]);
+  const allWindowsSelected = !visibleWindows || visibleWindows.size === windowColors.size;
   const toggleWindow = (id: number): void => {
-    const next = new Set(visibleWindows ?? []);
+    // 全选时点击窗口开始单选；部分选中时继续增减，选满后归一为全部。
+    const next = new Set(allWindowsSelected ? [] : visibleWindows!);
     if (next.has(id)) next.delete(id);
     else next.add(id);
-    onSelectWindows(next.size > 0 ? next : null);
+    onSelectWindows(next.size > 0 && next.size < windowColors.size ? next : null);
   };
   const desiredGroups = useMemo(() => applyGroupingRules(
     groupByDomain(tabs, groupByFirstPath, pathDomainWhitelist, domainPathWhitelist), minGroupTabs, maxGroupCount,
@@ -371,7 +373,7 @@ export default function CardGrid({
     <div className="powerful-list">
       <div className="powerful-list__summary">
         <div className="powerful-window-filter" role="group" aria-label={t('filterWindows')}>
-          <button type="button" aria-pressed={!visibleWindows || visibleWindows.size === windowColors.size}
+          <button type="button" aria-pressed={allWindowsSelected}
             title={t('allWindows')} onClick={() => onSelectWindows(null)}>{t('all')}</button>
           {[...windowColors].map(([id, hue]) => {
             const isCurrentWindow = id === currentWindowId;

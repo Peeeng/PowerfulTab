@@ -157,6 +157,8 @@ All rows have a **5px window-color stripe**, full row height and flush with acti
 
 Windows use a 10-color palette: blue, orange, green, purple, pink, cyan, yellow, yellow-green, indigo, red. New windows take unused colors before any color repeats. Existing live windows keep their colors during the view session; closed windows release their colors for reuse. Colored window icons to the left of the summary support multiple selection; All shows every window. Window IDs and tab counts appear on hover. Search, Recent, group lists, and totals follow the selected windows, with filters still available when no search matches exist.
 
+窗口筛选从“全部”开始，点击某个窗口仅展示该窗口；继续点击其他窗口可多选，选满所有窗口后视为“全部”。此时再次点击某个窗口重新进入该窗口的单选；部分选中时点击已选窗口会取消选择。
+
 Active tabs in every window have a pale matching background and window badge. The focused window's active tab gets an additional outline; dark mode uses subdued dark backgrounds.
 
 New tabs inherit the opener's native group, or the same window's recent active tab when no opener is known. This includes `other`. Existing groups and pinned tabs are not overridden; no cross-window inheritance. URL-based classification happens on the next Organize action.
@@ -226,7 +228,7 @@ Generate a release ZIP with `npm run release`; output: `release/dist.zip`.
 
 After editing source, run `npm run build`, reload the extension in Chrome, and close / reopen existing side panels or tab-manager pages. Reloading an old extracted ZIP does not load this repository's new `dist/` code.
 
-普通构建不会更新 `release/dist.zip`，准备发布时请运行 `npm run release` 重新生成。目前已准备 **0.1.21**：新增每 10 分钟后台自动清理，保存保留时长和窗口范围；修复访问时间缺失及并发写入覆盖，详见[发布说明](release/20-v0.1.21.md)。发布说明和商店描述默认使用简体中文。截图已恢复为无装饰卡片效果的原图，公开上传前仍需检查隐私信息。发布材料已准备不代表已提交审核或上架。
+普通构建不会更新 `release/dist.zip`，准备发布时请运行 `npm run release` 重新生成。目前已准备 **0.1.22**：修复手动全选窗口后再次点击窗口的筛选行为，全选时点击某个窗口仅展示该窗口，详见[发布说明](release/21-v0.1.22.md)。发布说明和商店描述默认使用简体中文。截图已恢复为无装饰卡片效果的原图，公开上传前仍需检查隐私信息。发布材料已准备不代表已提交审核或上架。
 
 ## Development
 
