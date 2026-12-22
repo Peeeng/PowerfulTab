@@ -1,0 +1,161 @@
+{
+  "version": "0.1.21",
+  "scenarios": [
+    {
+      "name": "01-organize",
+      "duration": 8,
+      "frames": 220,
+      "text": "一键整理\n已分组 23 个标签 · 8 个组\n全部\n23 个标签 · 6 个组\n最近访问\n6\n你刚刚还在看\ndeveloper\n6\n刚刚\n关闭整组\nJavaScript 基础指南 · MDN\n刚刚\nJavaScript 基础指南 · MDN\n刚刚\nHTML 入门指南 · MDN\n刚刚\nWeb API 参考 · MDN\n刚刚\nCSS 布局与样式 · MDN\n刚刚\nJavaScript 基础指南 · MDN\n刚刚\nweb\n5\n刚刚\n关闭整组\nCSS 学习路径 · web.dev\n刚刚\n无障碍  |  Articles  |  web.dev\n刚刚\n网页性能优化 · web.dev\n刚刚\nCSS 学习路径 · web.dev\n刚刚\nJavaScript 学习路径 · web.dev\n刚刚\nzh\n4\n刚刚\n关闭整组\n太阳系 · 维基百科\n刚刚\n宇宙 · 维基百科\n刚刚\n行星 · 维基百科\n刚刚\n天文学 · 维基百科\n刚刚\ndocs\n4\n刚刚\n关闭整组\nPython 语言参考\n刚刚\nW2122107100Python 入门教程\n刚刚\nPython 标准库参考\n刚刚\nPython 实用指南\n刚刚\nexample\n3\n刚刚\n关闭整组\nW2122107106界面设计笔记 · 公开示例\n刚刚\n阅读清单 · 公开示例\n刚刚\n灵感收集 · 公开示例\n刚刚\nother\n1\n刚刚\n关闭整组\nW2122107084PowerfulTab · 标签管理\njijkaihgjkcpmkofijdcdjpdhcaodemg\n刚刚"
+    },
+    {
+      "name": "02-search",
+      "duration": 9,
+      "frames": 267,
+      "text": "一键整理\n已分组 23 个标签 · 8 个组\n全部\n23 个标签 · 6 个组\n最近访问\n6\n你刚刚还在看\ndeveloper\n6\n刚刚\n关闭整组\nJavaScript 基础指南 · MDN\n刚刚\nJavaScript 基础指南 · MDN\n刚刚\nHTML 入门指南 · MDN\n刚刚\nWeb API 参考 · MDN\n刚刚\nCSS 布局与样式 · MDN\n刚刚\nJavaScript 基础指南 · MDN\n刚刚\nweb\n5\n刚刚\n关闭整组\nCSS 学习路径 · web.dev\n刚刚\n无障碍  |  Articles  |  web.dev\n刚刚\n网页性能优化 · web.dev\n刚刚\nCSS 学习路径 · web.dev\n刚刚\nJavaScript 学习路径 · web.dev\n刚刚\nzh\n4\n刚刚\n关闭整组\n太阳系 · 维基百科\n刚刚\n宇宙 · 维基百科\n刚刚\n行星 · 维基百科\n刚刚\n天文学 · 维基百科\n刚刚\ndocs\n4\n刚刚\n关闭整组\nPython 语言参考\n刚刚\nW2122107100Python 入门教程\n刚刚\nPython 标准库参考\n刚刚\nPython 实用指南\n刚刚\nexample\n3\n刚刚\n关闭整组\nW2122107106界面设计笔记 · 公开示例\n刚刚\n阅读清单 · 公开示例\n刚刚\n灵感收集 · 公开示例\n刚刚\nother\n1\n刚刚\n关闭整组\nW2122107084PowerfulTab · 标签管理\njijkaihgjkcpmkofijdcdjpdhcaodemg\n刚刚"
+    },
+    {
+      "name": "03-dedupe",
+      "duration": 8,
+      "frames": 241,
+      "text": "一键整理\n已关闭完全重复 3 个\n全部\n20 个标签 · 6 个组\n最近访问\n6\n你刚刚还在看\ndeveloper\n4\n刚刚\n关闭整组\nJavaScript 基础指南 · MDN\n刚刚\nHTML 入门指南 · MDN\n刚刚\nWeb API 参考 · MDN\n刚刚\nCSS 布局与样式 · MDN\n刚刚\nweb\n4\n刚刚\n关闭整组\nCSS 学习路径 · web.dev\n刚刚\n无障碍  |  Articles  |  web.dev\n刚刚\n网页性能优化 · web.dev\n刚刚\nJavaScript 学习路径 · web.dev\n刚刚\nzh\n4\n刚刚\n关闭整组\n太阳系 · 维基百科\n刚刚\n宇宙 · 维基百科\n刚刚\n行星 · 维基百科\n刚刚\n天文学 · 维基百科\n刚刚\ndocs\n4\n刚刚\n关闭整组\nPython 语言参考\n刚刚\nW2122107100Python 入门教程\n刚刚\nPython 标准库参考\n刚刚\nPython 实用指南\n刚刚\nexample\n3\n刚刚\n关闭整组\nW2122107106界面设计笔记 · 公开示例\n刚刚\n阅读清单 · 公开示例\n刚刚\n灵感收集 · 公开示例\n刚刚\nother\n1\n刚刚\n关闭整组\nW2122107084PowerfulTab · 标签管理\njijkaihgjkcpmkofijdcdjpdhcaodemg\n刚刚"
+    },
+    {
+      "name": "04-cleanup",
+      "duration": 8,
+      "frames": 234,
+      "text": "一键整理\n已关闭完全重复 3 个\n全部\n20 个标签 · 6 个组\n最近访问\n6\n你刚刚还在看\ndeveloper\n4\n刚刚\n关闭整组\nJavaScript 基础指南 · MDN\n刚刚\nHTML 入门指南 · MDN\n刚刚\nWeb API 参考 · MDN\n刚刚\nCSS 布局与样式 · MDN\n刚刚\nweb\n4\n刚刚\n关闭整组\nCSS 学习路径 · web.dev\n刚刚\n无障碍  |  Articles  |  web.dev\n刚刚\n网页性能优化 · web.dev\n刚刚\nJavaScript 学习路径 · web.dev\n刚刚\nzh\n4\n刚刚\n关闭整组\n太阳系 · 维基百科\n刚刚\n宇宙 · 维基百科\n刚刚\n行星 · 维基百科\n刚刚\n天文学 · 维基百科\n刚刚\ndocs\n4\n刚刚\n关闭整组\nPython 语言参考\n刚刚\nW2122107100Python 入门教程\n刚刚\nPython 标准库参考\n刚刚\nPython 实用指南\n刚刚\nexample\n3\n刚刚\n关闭整组\nW2122107106界面设计笔记 · 公开示例\n刚刚\n阅读清单 · 公开示例\n刚刚\n灵感收集 · 公开示例\n刚刚\nother\n1\n刚刚\n关闭整组\nW2122107084PowerfulTab · 标签管理\njijkaihgjkcpmkofijdcdjpdhcaodemg\n刚刚"
+    },
+    {
+      "name": "05-theme",
+      "duration": 8,
+      "frames": 238,
+      "text": "一键整理\n已关闭完全重复 3 个\n全部\n20 个标签 · 6 个组\n最近访问\n6\n你刚刚还在看\ndeveloper\n4\n刚刚\n关闭整组\nJavaScript 基础指南 · MDN\n刚刚\nHTML 入门指南 · MDN\n刚刚\nWeb API 参考 · MDN\n刚刚\nCSS 布局与样式 · MDN\n刚刚\nweb\n4\n刚刚\n关闭整组\nCSS 学习路径 · web.dev\n刚刚\n无障碍  |  Articles  |  web.dev\n刚刚\n网页性能优化 · web.dev\n刚刚\nJavaScript 学习路径 · web.dev\n刚刚\nzh\n4\n刚刚\n关闭整组\n太阳系 · 维基百科\n刚刚\n宇宙 · 维基百科\n刚刚\n行星 · 维基百科\n刚刚\n天文学 · 维基百科\n刚刚\ndocs\n4\n刚刚\n关闭整组\nPython 语言参考\n刚刚\nW2122107100Python 入门教程\n刚刚\nPython 标准库参考\n刚刚\nPython 实用指南\n刚刚\nexample\n3\n刚刚\n关闭整组\nW2122107106界面设计笔记 · 公开示例\n刚刚\n阅读清单 · 公开示例\n刚刚\n灵感收集 · 公开示例\n刚刚\nother\n1\n刚刚\n关闭整组\nW2122107084PowerfulTab · 标签管理\njijkaihgjkcpmkofijdcdjpdhcaodemg\n刚刚"
+    },
+    {
+      "name": "06-sidepanel",
+      "duration": 8,
+      "frames": 229,
+      "text": "一键整理\n全部\n21 个标签 · 6 个组\n最近访问\n6\n你刚刚还在看\ndeveloper\n4\n1m\n关闭整组\nJavaScript 基础指南 · MDN\n1m\nHTML 入门指南 · MDN\n1m\nWeb API 参考 · MDN\n1m\nCSS 布局与样式 · MDN\n1m\nweb\n4\n1m\n关闭整组\nCSS 学习路径 · web.dev\n1m\n无障碍  |  Articles  |  web.dev\n1m\n网页性能优化 · web.dev\n1m\nJavaScript 学习路径 · web.dev\n1m\nzh\n4\n1m\n关闭整组\n太阳系 · 维基百科\n1m\n宇宙 · 维基百科\n1m\n行星 · 维基百科\n1m\n天文学 · 维基百科\n1m\ndocs\n4\n1m\n关闭整组\nPython 语言参考\n1m\nW2122107100Python 入门教程\n1m\nPython 标准库参考\n1m\nPython 实用指南\n1m\nexample\n3\n1m\n关闭整组\nW2122107106界面设计笔记 · 公开示例\n1m\n阅读清单 · 公开示例\n1m\n灵感收集 · 公开示例\n1m\nother\n2\n刚刚\n关闭整组\nW2122107084PowerfulTab · 侧边栏\n刚刚\nPowerfulTab · 标签管理\n1m"
+    }
+  ],
+  "samples": [
+    {
+      "url": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript",
+      "title": "JavaScript 基础指南 · MDN"
+    },
+    {
+      "url": "https://developer.mozilla.org/zh-CN/docs/Web/CSS",
+      "title": "CSS 布局与样式 · MDN"
+    },
+    {
+      "url": "https://developer.mozilla.org/zh-CN/docs/Web/HTML",
+      "title": "HTML 入门指南 · MDN"
+    },
+    {
+      "url": "https://developer.mozilla.org/zh-CN/docs/Web/API",
+      "title": "Web API 参考 · MDN"
+    },
+    {
+      "url": "https://web.dev/learn/css",
+      "title": "CSS 学习路径 · web.dev"
+    },
+    {
+      "url": "https://web.dev/learn/javascript",
+      "title": "JavaScript 学习路径 · web.dev"
+    },
+    {
+      "url": "https://web.dev/articles/performance",
+      "title": "网页性能优化 · web.dev"
+    },
+    {
+      "url": "https://web.dev/articles/accessibility",
+      "title": "无障碍设计指南 · web.dev"
+    },
+    {
+      "url": "https://zh.wikipedia.org/wiki/天文学",
+      "title": "天文学 · 维基百科"
+    },
+    {
+      "url": "https://zh.wikipedia.org/wiki/太阳系",
+      "title": "太阳系 · 维基百科"
+    },
+    {
+      "url": "https://zh.wikipedia.org/wiki/行星",
+      "title": "行星 · 维基百科"
+    },
+    {
+      "url": "https://zh.wikipedia.org/wiki/宇宙",
+      "title": "宇宙 · 维基百科"
+    },
+    {
+      "url": "https://docs.python.org/3/tutorial/",
+      "title": "Python 入门教程"
+    },
+    {
+      "url": "https://docs.python.org/3/library/",
+      "title": "Python 标准库参考"
+    },
+    {
+      "url": "https://docs.python.org/3/reference/",
+      "title": "Python 语言参考"
+    },
+    {
+      "url": "https://docs.python.org/3/howto/",
+      "title": "Python 实用指南"
+    },
+    {
+      "url": "https://example.com/notes/design",
+      "title": "界面设计笔记 · 公开示例"
+    },
+    {
+      "url": "https://example.com/notes/reading",
+      "title": "阅读清单 · 公开示例"
+    },
+    {
+      "url": "https://example.com/notes/ideas",
+      "title": "灵感收集 · 公开示例"
+    }
+  ],
+  "nativeGroups": [
+    {
+      "title": "developer",
+      "color": "pink",
+      "windowId": 2122107084
+    },
+    {
+      "title": "web",
+      "color": "purple",
+      "windowId": 2122107084
+    },
+    {
+      "title": "zh",
+      "color": "cyan",
+      "windowId": 2122107084
+    },
+    {
+      "title": "other",
+      "color": "grey",
+      "windowId": 2122107084
+    },
+    {
+      "title": "docs",
+      "color": "purple",
+      "windowId": 2122107100
+    },
+    {
+      "title": "other",
+      "color": "grey",
+      "windowId": 2122107100
+    },
+    {
+      "title": "example",
+      "color": "purple",
+      "windowId": 2122107106
+    },
+    {
+      "title": "other",
+      "color": "grey",
+      "windowId": 2122107106
+    }
+  ]
+}

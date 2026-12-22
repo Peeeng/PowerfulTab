@@ -1,5 +1,7 @@
 # 05 · Screenshot guide
 
+最新中文演示素材见 [0.1.21 使用效果素材](demo/v0.1.21/README.md)，使用独立浏览器和公开示例数据生成。带浏览器外框的图片属于展示合成；正式插件原始捕获保存在 `../media/powerfultab-demo/public/captures/`。下文的旧截图仍需按原有隐私提示处理，不作为本次演示素材来源。
+
 Use **1280×800** or **640×400** real product screenshots, JPEG or 24-bit RGB PNG without alpha. Check the current store dashboard for required counts and additional assets.
 
 Current files `screenshots/screen-1.png` through `screen-4.png` are 1280×800, 24-bit RGB PNG without alpha, converted without distortion from the supplied screenshots. Originals are in `screenshots/originals/`. Old `-1280x800` aliases have been removed and are no longer generated.

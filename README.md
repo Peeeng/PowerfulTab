@@ -28,6 +28,10 @@ Product and repository names are **PowerfulTab**; npm uses `powerfultab`. Older 
 
 ## Preview
 
+![标签分组效果图](release/demo/v0.1.21/core/01-organize.png)
+
+当前 0.1.21 代码的六组使用效果图和中文演示视频已放入 [演示素材目录](release/demo/v0.1.21/README.md)，全部使用隔离环境与公开示例数据。浏览器外框为展示合成，插件操作画面来自真实运行；[Remotion 工程](media/powerfultab-demo/README.md)可重新捕获、编辑和导出。
+
 ![PowerfulTab branding: domain / path groups, exact deduplication, and local search](release/screenshots/promo-marquee-1400x560.png)
 
 This is a promotional image, not a product screenshot. Capture current UI screenshots using the [screenshot guide](release/05-screenshots.md). Existing screenshots are not automatically updated when the interface changes; use English and remove private information before uploading new screenshots.
